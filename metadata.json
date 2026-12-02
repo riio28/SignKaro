@@ -1,0 +1,6 @@
+{
+  "name": "SignBridge AI",
+  "description": "Breaking Communication Barriers, One Sign at a Time. Real-time AI speech-to-sign translation, WebRTC live calls, and interactive webcam sign language learning.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
