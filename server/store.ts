@@ -12,7 +12,7 @@ export function createInitialSeedState(): UserAppState {
       displayName: 'Alex Rivera',
       spokenLanguage: 'auto',
       signLanguage: 'ASL',
-      activeBot: 'kai',
+      activeBot: 'maya',
       playbackSpeed: 1,
       highContrastCaptions: true,
       showGlossOverlay: true,
@@ -75,16 +75,13 @@ export function loadAppState(): UserAppState {
   try {
     const raw = fs.readFileSync(DB_PATH, 'utf-8');
     const parsed = JSON.parse(raw) as UserAppState;
-    const validBots = ['kai', 'mina', 'maya', 'oliver'];
-    const rawBot = parsed.settings?.activeBot as string | undefined;
-    const safeBot = rawBot && validBots.includes(rawBot) ? parsed.settings.activeBot : 'kai';
     return {
       ...createInitialSeedState(),
       ...parsed,
       settings: {
         ...createInitialSeedState().settings,
         ...(parsed.settings || {}),
-        activeBot: safeBot,
+        activeBot: 'maya',
       },
     };
   } catch {

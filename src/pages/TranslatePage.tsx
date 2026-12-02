@@ -79,6 +79,7 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
   const activeModule = getSignLanguageModule(signLanguage);
 
   const handleTranslate = async (overrideText?: string, targetLang?: SignLanguageCode) => {
+    if (isTranslating) return;
     const textToTranslate = (overrideText ?? inputText).trim();
     const langToUse = targetLang ?? signLanguage;
     if (!textToTranslate) {
@@ -174,24 +175,24 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
   return (
     <div className="space-y-5">
       {/* Header & Language Controls */}
-      <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-slate-900/50 p-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 rounded-3xl border border-[#EADEC9] bg-gradient-to-r from-[#FDF6E1] via-[#FFFDF9] to-[#FCF0F4] p-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="font-display text-xl font-bold text-white">
+          <h1 className="font-display text-2xl font-bold text-[#2D2522]">
             Translate Mode — Speech & Text to Sign
           </h1>
-          <p className="text-xs text-slate-400">
-            Pipeline: Speech Recognition → Language Detection → English Pivot → {signLanguage} Gloss
-            → 3D Signer
+          <p className="mt-0.5 text-xs text-[#635955]">
+            Pipeline: Speech Capture → Language Detection → English Pivot → {signLanguage} Gloss
+            → Maya 3D Stage
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-xs text-slate-300">
-            <span className="text-slate-400">Spoken</span>
+          <label className="flex items-center gap-2 text-xs text-[#635955]">
+            <span className="text-[#8B7F79]">Spoken</span>
             <select
               value={spokenLanguage}
               onChange={(e) => onChangeSpokenLanguage(e.target.value as SpokenLanguageCode)}
-              className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs font-medium text-white focus:border-blue-500 focus:outline-none"
+              className="rounded-xl border border-[#E6DACA] bg-[#FFFFFF] px-3 py-2 text-xs font-medium text-[#2D2522] focus:border-[#C79546] focus:outline-none"
             >
               {SPOKEN_LANGUAGES.map((lang) => (
                 <option key={lang.code} value={lang.code}>
@@ -202,7 +203,7 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
           </label>
 
           <div
-            className="flex items-center rounded-lg border border-slate-800 bg-slate-950 p-1"
+            className="flex items-center rounded-xl border border-[#EAE0CE] bg-[#FFFDF8] p-1"
             role="group"
             aria-label="Target Sign Language"
           >
@@ -218,10 +219,10 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
                       handleTranslate(inputText, mod.code);
                     }
                   }}
-                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${
                     active
-                      ? 'bg-blue-600 text-white'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#2D2522] text-[#FFFDF8]'
+                      : 'text-[#635955] hover:bg-[#FDF4DC] hover:text-[#2D2522]'
                   }`}
                 >
                   {mod.code}
@@ -232,8 +233,8 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
         </div>
       </div>
 
-      {/* Select Bot / Character Strip */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+      {/* Featured Maya Bar */}
+      <div className="rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9]/95 px-5 py-3.5">
         <BotSelectorBar activeBot={activeBot} onSelectBot={onSelectBot} compact />
       </div>
 
@@ -242,20 +243,20 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
         {/* Left: Input + Pipeline + 3D Avatar Display */}
         <div className="space-y-5 lg:col-span-8">
           {/* Voice & Text Input Card */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+          <div className="rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9] p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-slate-200">
+              <span className="text-xs font-semibold text-[#2D2522]">
                 Spoken or Manual Input
               </span>
               <div className="flex items-center gap-2">
                 {isRecording && (
-                  <span className="text-xs font-medium text-rose-400">
+                  <span className="text-xs font-medium text-[#B04B66]">
                     Listening via microphone...
                   </span>
                 )}
                 {!speechSupported && (
-                  <span className="text-xs text-amber-400">
-                    Voice input unsupported in this browser — manual text ready
+                  <span className="text-xs text-[#9E6126]">
+                    Voice input unavailable in this browser — type manually below
                   </span>
                 )}
               </div>
@@ -274,7 +275,7 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
                 }
               }}
               placeholder="Speak with the microphone or type a phrase in English, Hindi, Kannada, Tamil, Telugu, Malayalam, Spanish, or French..."
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-xl border border-[#E6DACA] bg-[#FFFFFF] p-3.5 text-sm text-[#2D2522] placeholder-[#A3968E] focus:border-[#C79546] focus:outline-none"
             />
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
@@ -282,10 +283,10 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
                 <button
                   type="button"
                   onClick={toggleRecording}
-                  className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold whitespace-nowrap ${
                     isRecording
-                      ? 'bg-rose-600 text-white hover:bg-rose-500'
-                      : 'border border-slate-700 bg-slate-800 text-slate-100 hover:bg-slate-700'
+                      ? 'bg-[#B94D68] text-[#FFFDF8] hover:bg-[#9E3D55]'
+                      : 'border border-[#E7DCC9] bg-[#FDF6E3] text-[#2D2522] hover:bg-[#F9EAC1]'
                   }`}
                 >
                   {isRecording ? (
@@ -295,7 +296,7 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
                     </>
                   ) : (
                     <>
-                      <Mic className="h-4 w-4 text-blue-400" />
+                      <Mic className="h-4 w-4 text-[#9A6826]" />
                       Start Microphone
                     </>
                   )}
@@ -304,7 +305,7 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950 px-3 py-2 text-xs font-medium text-slate-300 hover:text-white whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#EBE2D5] bg-[#FFFDF8] px-3 py-2 text-xs font-medium text-[#635955] hover:bg-[#FCF0F4] hover:text-[#2D2522] whitespace-nowrap"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Clear
@@ -315,16 +316,16 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
                 type="button"
                 disabled={isTranslating || !inputText.trim()}
                 onClick={() => handleTranslate()}
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-500 disabled:opacity-45 whitespace-nowrap"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#2D2522] px-5 py-2.5 text-xs font-semibold text-[#FFFDF8] hover:bg-[#463A35] disabled:opacity-45 whitespace-nowrap"
               >
                 {isTranslating ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin text-[#F3D487]" />
                     Translating...
                   </>
                 ) : (
                   <>
-                    <Sparkles className="h-4 w-4" />
+                    <Sparkles className="h-4 w-4 text-[#F3D487]" />
                     Translate to {signLanguage}
                   </>
                 )}
@@ -332,9 +333,9 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
             </div>
 
             {/* Quick Test Utterances */}
-            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-3">
-              <span className="text-[11px] text-slate-400">Sample phrases:</span>
-              {QUICK_SAMPLE_PHRASES.map((p) => (
+            <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t border-[#EFE7DA] pt-3">
+              <span className="text-[11px] text-[#8B7F79]">Try a phrase:</span>
+              {QUICK_SAMPLE_PHRASES.map((p, i) => (
                 <button
                   key={p}
                   type="button"
@@ -342,7 +343,11 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
                     setInputText(p);
                     handleTranslate(p);
                   }}
-                  className="rounded-md border border-slate-800 bg-slate-950 px-2.5 py-1 text-[11px] text-slate-300 hover:border-blue-500/50 hover:text-white"
+                  className={`rounded-xl border px-2.5 py-1 text-[11px] text-[#524640] hover:text-[#2D2522] ${
+                    i % 2 === 0
+                      ? 'border-[#EDE1CB] bg-[#FDF8EA] hover:bg-[#F9ECC3]'
+                      : 'border-[#EEDCE2] bg-[#FDF3F6] hover:bg-[#F9E1E8]'
+                  }`}
                 >
                   {p}
                 </button>
@@ -350,22 +355,22 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
             </div>
 
             {speechError && (
-              <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-950/30 px-3 py-2 text-xs text-amber-200">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+              <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#EBD2AD] bg-[#FDF5E2] px-3 py-2 text-xs text-[#7B521A]">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#B68232]" />
                 <span>{speechError}</span>
               </div>
             )}
 
             {translateError && (
-              <div className="mt-3 flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-950/40 px-3 py-2 text-xs text-rose-200">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#EBC0CB] bg-[#FDF0F3] px-3 py-2 text-xs text-[#8D3B50]">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#B94D68]" />
                 <span>{translateError}</span>
               </div>
             )}
           </div>
 
-          {/* 3D Animated Signer Panel */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-4">
+          {/* 3D Animated Maya Studio Panel */}
+          <div className="rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9] p-4 sm:p-5 space-y-4">
             <SignAvatar3D
               activeBot={activeBot}
               pose={player.activePose}
@@ -377,20 +382,20 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
               caption={
                 result
                   ? `${result.englishPivot || result.originalText || ''}  —  [${signLanguage}: ${(result.glossSequence ?? []).join(' ')}]`
-                  : 'Enter or speak a sentence above to see 3D sign language translation.'
+                  : 'Enter or speak a sentence above to see Maya sign it in 3D.'
               }
               highContrastCaptions={highContrastCaptions}
               showGlossOverlay={showGlossOverlay}
             />
 
             {/* Playback & Slow-Motion Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EFE7DA] pt-3">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   disabled={!result || (result.steps ?? []).length === 0}
                   onClick={player.isPlaying ? player.pause : player.play}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-500 disabled:opacity-40 whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#2D2522] px-3.5 py-2 text-xs font-semibold text-[#FFFDF8] hover:bg-[#463A35] disabled:opacity-40 whitespace-nowrap"
                 >
                   {player.isPlaying ? (
                     <>
@@ -408,7 +413,7 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
                   type="button"
                   disabled={!result || (result.steps ?? []).length === 0}
                   onClick={player.replay}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700 disabled:opacity-40 whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7DCC9] bg-[#FDF6E3] px-3 py-2 text-xs font-medium text-[#2D2522] hover:bg-[#F9EAC1] disabled:opacity-40 whitespace-nowrap"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Replay
@@ -416,16 +421,16 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="text-xs text-slate-400 mr-1">Speed</span>
+                <span className="text-xs text-[#8B7F79] mr-1">Speed</span>
                 {([0.5, 0.75, 1, 1.25] as const).map((sp) => (
                   <button
                     key={sp}
                     type="button"
                     onClick={() => player.setSpeed(sp)}
-                    className={`rounded-md px-2.5 py-1.5 font-mono text-xs tabular-nums transition-colors ${
+                    className={`rounded-lg px-2.5 py-1.5 font-mono text-xs tabular-nums ${
                       player.speed === sp
-                        ? 'bg-indigo-600 text-white'
-                        : 'border border-slate-800 bg-slate-950 text-slate-400 hover:text-white'
+                        ? 'bg-gradient-to-r from-[#F6E2AA] to-[#F4D3DD] font-semibold text-[#2D2522]'
+                        : 'border border-[#EBE2D5] bg-[#FFFDF8] text-[#635955] hover:text-[#2D2522]'
                     }`}
                   >
                     {sp}x
@@ -436,17 +441,17 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
 
             {/* Translation Breakdown: Pivot, Gloss Tokens, Sign vs Fingerspelling */}
             {result ? (
-              <div className="space-y-3 border-t border-slate-800 pt-4">
+              <div className="space-y-3 border-t border-[#EFE7DA] pt-4">
                 <div className="grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3">
-                    <div className="text-[11px] text-slate-400">Detected Language</div>
-                    <div className="mt-0.5 text-sm font-semibold text-white">
+                  <div className="rounded-xl border border-[#EDE2CF] bg-[#FDF8EA]/70 p-3">
+                    <div className="text-[11px] text-[#8B7F79]">Detected Language</div>
+                    <div className="mt-0.5 text-sm font-semibold text-[#2D2522]">
                       {result.detectedLanguageName} ({result.detectedLanguageCode})
                     </div>
                   </div>
-                  <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 sm:col-span-2">
-                    <div className="text-[11px] text-slate-400">English Pivot Meaning</div>
-                    <div className="mt-0.5 text-sm font-medium text-slate-100">
+                  <div className="rounded-xl border border-[#EEDEE4] bg-[#FDF3F6]/70 p-3 sm:col-span-2">
+                    <div className="text-[11px] text-[#8B7F79]">English Pivot Meaning</div>
+                    <div className="mt-0.5 text-sm font-medium text-[#2D2522]">
                       {result.englishPivot}
                     </div>
                   </div>
@@ -455,10 +460,10 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
                 {/* Interactive Gloss Timeline */}
                 <div>
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-slate-200">
+                    <span className="font-semibold text-[#2D2522]">
                       {signLanguage} Gloss Sequence ({activeModule.grammarRules.wordOrder})
                     </span>
-                    <span className="text-slate-400 tabular-nums">
+                    <span className="text-[#8B7F79] tabular-nums">
                       {result.supportedCount} verified signs · {result.fingerspelledCount}{' '}
                       fingerspelled
                     </span>
@@ -473,18 +478,18 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
                           key={`${step.token}-${idx}`}
                           type="button"
                           onClick={() => player.jumpToStep(idx)}
-                          className={`rounded-lg border px-3 py-2 text-left transition-colors ${
+                          className={`rounded-xl border px-3 py-2 text-left ${
                             active
                               ? isFallback
-                                ? 'border-amber-400 bg-amber-950/60 text-amber-100'
-                                : 'border-blue-500 bg-blue-950/60 text-white'
+                                ? 'border-[#DF9EB1] bg-[#FCE7EE] text-[#2D2522] shadow-xs'
+                                : 'border-[#DFBE78] bg-[#FDF1CB] text-[#2D2522] shadow-xs'
                               : isFallback
-                              ? 'border-amber-500/30 bg-slate-950 text-amber-300 hover:border-amber-400/60'
-                              : 'border-slate-800 bg-slate-950 text-slate-200 hover:border-slate-600'
+                              ? 'border-[#EFE0E5] bg-[#FDF6F8] text-[#8B475C] hover:border-[#DF9EB1]'
+                              : 'border-[#EDE4D5] bg-[#FFFDF9] text-[#524640] hover:border-[#DFBE78]'
                           }`}
                         >
                           <div className="font-mono text-xs font-semibold">{step.token}</div>
-                          <div className="mt-0.5 text-[10px] text-slate-400">
+                          <div className="mt-0.5 text-[10px] text-[#8B7F79]">
                             {isFallback
                               ? `Fingerspell (${(step.letters ?? []).join('-')})`
                               : 'Verified Sign'}
@@ -497,16 +502,16 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
 
                 {/* Current Step Instruction & Grammar Note */}
                 {player.currentStep && (
-                  <div className="rounded-lg border border-slate-800 bg-slate-950/70 p-3.5 text-xs">
+                  <div className="rounded-xl border border-[#EDE3D4] bg-[#FCF9F2] p-3.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-semibold text-white">
+                      <span className="font-semibold text-[#2D2522]">
                         Current Sign: {player.currentStep.word} ({player.currentStep.token})
                       </span>
                       <span
                         className={
                           player.currentStep.type === 'FINGERSPELL'
-                            ? 'text-amber-300'
-                            : 'text-emerald-400'
+                            ? 'font-medium text-[#9E5269]'
+                            : 'font-medium text-[#4A7C64]'
                         }
                       >
                         {player.currentStep.type === 'FINGERSPELL'
@@ -515,17 +520,17 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
                       </span>
                     </div>
                     {player.currentStep.fallbackReason && (
-                      <p className="mt-1 text-amber-200/90">
+                      <p className="mt-1 text-[#8B475C]">
                         {player.currentStep.fallbackReason}
                       </p>
                     )}
-                    <ul className="mt-2 list-disc space-y-1 pl-4 text-slate-300">
+                    <ul className="mt-2 list-disc space-y-1 pl-4 text-[#635955]">
                       {(player.currentStep.steps ?? []).map((s, i) => (
                         <li key={i}>{s}</li>
                       ))}
                     </ul>
                     {result.grammarExplanation && (
-                      <p className="mt-2 border-t border-slate-800 pt-2 text-slate-400">
+                      <p className="mt-2 border-t border-[#EAE0CE] pt-2 text-[#756A64]">
                         {signLanguage} Grammar: {result.grammarExplanation}
                       </p>
                     )}
@@ -533,47 +538,49 @@ export const TranslatePage: React.FC<TranslatePageProps> = ({
                 )}
               </div>
             ) : (
-              <div className="rounded-lg border border-dashed border-slate-800 bg-slate-950/40 p-4 text-xs text-slate-400">
+              <div className="rounded-xl border border-dashed border-[#E6DACA] bg-[#FDF8EC]/55 p-4 text-xs text-[#635955]">
                 Grammar profile ready: {activeModule.name} uses{' '}
-                <span className="text-slate-200">{activeModule.grammarRules.wordOrder}</span> and{' '}
-                <span className="text-slate-200">{activeModule.handMode}</span> fingerspelling for
-                out-of-vocabulary words.
+                <span className="font-medium text-[#2D2522]">
+                  {activeModule.grammarRules.wordOrder}
+                </span>{' '}
+                and{' '}
+                <span className="font-medium text-[#2D2522]">
+                  {activeModule.handMode} fingerspelling
+                </span>
+                .
               </div>
             )}
           </div>
         </div>
 
-        {/* Right: Conversational AI Assistant */}
+        {/* Right: Conversational AI Sign Coach */}
         <div className="lg:col-span-4">
           <AssistantPanel
             signLanguage={signLanguage}
             activeBot={activeBot}
-            context={{
-              originalText: result?.originalText,
-              englishPivot: result?.englishPivot,
-              glossSequence: result?.glossSequence,
-              fingerspelledTokens: fingerspelledTokens,
-            }}
-            onTriggerSlowMotion={() => {
-              player.setSpeed(0.5);
-              player.replay();
-            }}
+            context={
+              result
+                ? {
+                    originalText: result.originalText,
+                    englishPivot: result.englishPivot,
+                    glossSequence: result.glossSequence ?? [],
+                    fingerspelledTokens,
+                  }
+                : undefined
+            }
+            onTriggerSlowMotion={() => player.setSpeed(0.5)}
             onTriggerFingerspelling={() => {
-              const firstSpellIdx = result?.steps.findIndex((s) => s.type === 'FINGERSPELL') ?? -1;
-              if (firstSpellIdx >= 0) {
-                player.jumpToStep(firstSpellIdx);
+              const firstIdx = (result?.steps ?? []).findIndex((s) => s.type === 'FINGERSPELL');
+              if (firstIdx >= 0) {
+                player.jumpToStep(firstIdx);
               }
             }}
             onSwitchLanguage={() => {
-              const nextOrder: Record<SignLanguageCode, SignLanguageCode> = {
-                ISL: 'ASL',
-                ASL: 'BSL',
-                BSL: 'ISL',
-              };
-              const nextLang = nextOrder[signLanguage];
-              onChangeSignLanguage(nextLang);
+              const order: SignLanguageCode[] = ['ISL', 'ASL', 'BSL'];
+              const next = order[(order.indexOf(signLanguage) + 1) % order.length];
+              onChangeSignLanguage(next);
               if (inputText.trim()) {
-                handleTranslate(inputText, nextLang);
+                handleTranslate(inputText, next);
               }
             }}
             onUseSuggestedPhrase={(phrase) => {

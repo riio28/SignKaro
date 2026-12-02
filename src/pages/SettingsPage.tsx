@@ -54,34 +54,35 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-white">Settings & Preferences</h1>
-          <p className="text-xs text-slate-400">
-            Configure your default signing bot, languages, captions, and persisted learning profile.
+          <h1 className="font-display text-2xl font-bold text-[#2D2522]">
+            Settings & Preferences
+          </h1>
+          <p className="text-xs text-[#635955]">
+            Configure your language defaults, captions, and persisted learning profile with Maya.
           </p>
         </div>
         {savedNotice && (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4A7C64]">
             <CheckCircle2 className="h-4 w-4" />
             Preferences saved
           </span>
         )}
       </div>
 
-      {/* Default Signing Character / Bot */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-5 space-y-3">
+      {/* Featured Signing Character: Maya */}
+      <div className="rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9] p-5 space-y-3">
         <div>
-          <h2 className="font-display text-base font-semibold text-white">
-            Default Signing Character / Bot
+          <h2 className="font-display text-base font-semibold text-[#2D2522]">
+            Active 3D Signing Character
           </h2>
-          <p className="text-xs text-slate-400">
-            Choose which 3D character performs sign translations across Translate, Live Call, and
-            Learn modes.
+          <p className="text-xs text-[#635955]">
+            Maya performs real-time sign translations across Translate, Live Call, and Learn modes.
           </p>
         </div>
         <BotSelectorBar
           activeBot={settings.activeBot}
-          onSelectBot={async (bot: BotCharacterId) => {
-            await onUpdateSettings({ activeBot: bot });
+          onSelectBot={async (_bot: BotCharacterId) => {
+            await onUpdateSettings({ activeBot: 'maya' });
             triggerSaved();
           }}
         />
@@ -91,32 +92,32 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       <div className="grid gap-5 md:grid-cols-2">
         <form
           onSubmit={handleSaveName}
-          className="rounded-xl border border-slate-800 bg-slate-900/50 p-5 space-y-4"
+          className="rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9] p-5 space-y-4"
         >
-          <h2 className="font-display text-base font-semibold text-white">User Profile</h2>
+          <h2 className="font-display text-base font-semibold text-[#2D2522]">User Profile</h2>
           <div>
-            <label className="block text-xs text-slate-400 mb-1.5">Display Name</label>
+            <label className="block text-xs text-[#635955] mb-1.5">Display Name</label>
             <input
               type="text"
               value={nameDraft}
               onChange={(e) => setNameDraft(e.target.value)}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-xl border border-[#E6DACA] bg-[#FFFFFF] px-3 py-2 text-sm text-[#2D2522] focus:border-[#C79546] focus:outline-none"
             />
           </div>
           <button
             type="submit"
-            className="rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500"
+            className="rounded-xl bg-[#2D2522] px-4 py-2 text-xs font-semibold text-[#FFFDF8] hover:bg-[#463A35]"
           >
             Save Name
           </button>
         </form>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-5 space-y-4">
-          <h2 className="font-display text-base font-semibold text-white">
+        <div className="rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9] p-5 space-y-4">
+          <h2 className="font-display text-base font-semibold text-[#2D2522]">
             Language Defaults
           </h2>
           <div>
-            <label className="block text-xs text-slate-400 mb-1.5">
+            <label className="block text-xs text-[#635955] mb-1.5">
               Default Spoken Language
             </label>
             <select
@@ -127,7 +128,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                 });
                 triggerSaved();
               }}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-xl border border-[#E6DACA] bg-[#FFFFFF] px-3 py-2 text-sm text-[#2D2522] focus:border-[#C79546] focus:outline-none"
             >
               {SPOKEN_LANGUAGES.map((l) => (
                 <option key={l.code} value={l.code}>
@@ -138,7 +139,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs text-slate-400 mb-1.5">
+            <label className="block text-xs text-[#635955] mb-1.5">
               Default Sign Language
             </label>
             <select
@@ -149,7 +150,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                 });
                 triggerSaved();
               }}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-xl border border-[#E6DACA] bg-[#FFFFFF] px-3 py-2 text-sm text-[#2D2522] focus:border-[#C79546] focus:outline-none"
             >
               {SIGN_LANGUAGE_LIST.map((m) => (
                 <option key={m.code} value={m.code}>
@@ -162,16 +163,18 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       </div>
 
       {/* Accessibility & Playback Controls */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-5 space-y-4">
-        <h2 className="font-display text-base font-semibold text-white">
+      <div className="rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9] p-5 space-y-4">
+        <h2 className="font-display text-base font-semibold text-[#2D2522]">
           Accessibility & Playback
         </h2>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EFE7DA] pb-4">
           <div>
-            <div className="text-sm font-medium text-white">Default Sign Playback Speed</div>
-            <div className="text-xs text-slate-400">
-              Slow-motion pacing helps beginners follow hand trajectories clearly.
+            <div className="text-sm font-medium text-[#2D2522]">
+              Default Sign Playback Speed
+            </div>
+            <div className="text-xs text-[#635955]">
+              Slow-motion pacing helps beginners follow Maya’s hand trajectories clearly.
             </div>
           </div>
           <div className="flex items-center gap-1.5">
@@ -183,10 +186,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   await onUpdateSettings({ playbackSpeed: sp });
                   triggerSaved();
                 }}
-                className={`rounded-md px-3 py-1.5 font-mono text-xs tabular-nums ${
+                className={`rounded-lg px-3 py-1.5 font-mono text-xs tabular-nums ${
                   settings.playbackSpeed === sp
-                    ? 'bg-blue-600 text-white'
-                    : 'border border-slate-700 bg-slate-950 text-slate-300'
+                    ? 'bg-gradient-to-r from-[#F6E2AA] to-[#F4D3DD] font-semibold text-[#2D2522]'
+                    : 'border border-[#EBE2D5] bg-[#FCF9F2] text-[#635955]'
                 }`}
               >
                 {sp}x
@@ -197,8 +200,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
 
         <label className="flex items-center justify-between gap-4 cursor-pointer">
           <div>
-            <div className="text-sm font-medium text-white">High-Contrast Captions</div>
-            <div className="text-xs text-slate-400">
+            <div className="text-sm font-medium text-[#2D2522]">High-Contrast Captions</div>
+            <div className="text-xs text-[#635955]">
               Increases caption backdrop contrast over the 3D signing viewport.
             </div>
           </div>
@@ -209,15 +212,15 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               await onUpdateSettings({ highContrastCaptions: e.target.checked });
               triggerSaved();
             }}
-            className="h-4 w-4 accent-blue-600"
+            className="h-4 w-4 accent-[#B88430]"
           />
         </label>
 
-        <label className="flex items-center justify-between gap-4 cursor-pointer border-t border-slate-800 pt-4">
+        <label className="flex items-center justify-between gap-4 cursor-pointer border-t border-[#EFE7DA] pt-4">
           <div>
-            <div className="text-sm font-medium text-white">Show Gloss Overlay Badge</div>
-            <div className="text-xs text-slate-400">
-              Displays current gloss token and fingerspelling indicator on top of the 3D avatar.
+            <div className="text-sm font-medium text-[#2D2522]">Show Gloss Overlay Badge</div>
+            <div className="text-xs text-[#635955]">
+              Displays current gloss token and fingerspelling indicator above Maya’s 3D stage.
             </div>
           </div>
           <input
@@ -227,24 +230,24 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               await onUpdateSettings({ showGlossOverlay: e.target.checked });
               triggerSaved();
             }}
-            className="h-4 w-4 accent-blue-600"
+            className="h-4 w-4 accent-[#B88430]"
           />
         </label>
       </div>
 
       {/* Platform Configuration & Reset */}
-      <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-slate-900/50 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1 text-xs">
-          <div className="font-semibold text-white">Backend Integration & Dataset</div>
-          <p className="text-slate-400">
+          <div className="font-semibold text-[#2D2522]">Backend Integration & Dataset</div>
+          <p className="text-[#635955]">
             Gemini API server key:{' '}
-            <span className={geminiConfigured ? 'text-emerald-400' : 'text-amber-300'}>
+            <span className={geminiConfigured ? 'font-medium text-[#4A7C64]' : 'font-medium text-[#9E6126]'}>
               {geminiConfigured
                 ? 'Configured in server environment'
                 : 'Missing — add GEMINI_API_KEY in AI Studio Settings > Secrets'}
             </span>
           </p>
-          <p className="text-slate-400 tabular-nums">
+          <p className="text-[#635955] tabular-nums">
             Verified sample pose dataset: {lexiconCount} signs across ISL, ASL, and BSL
           </p>
         </div>
@@ -252,7 +255,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700 whitespace-nowrap"
+          className="inline-flex items-center gap-2 rounded-xl border border-[#EBD1DA] bg-[#FCF0F4] px-4 py-2 text-xs font-semibold text-[#8B475C] hover:bg-[#F8E2E9] whitespace-nowrap"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Reset Sample Progress

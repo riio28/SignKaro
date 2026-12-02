@@ -220,28 +220,28 @@ export const LearnPage: React.FC<LearnPageProps> = ({
   return (
     <div className="space-y-5">
       {/* Header + Language & Mode Toggle */}
-      <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-slate-900/50 p-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 rounded-3xl border border-[#EADEC9] bg-gradient-to-r from-[#FDF6E1] via-[#FFFDF9] to-[#FCF0F4] p-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="font-display text-xl font-bold text-white">
+          <h1 className="font-display text-2xl font-bold text-[#2D2522]">
             Learn Mode — Interactive Sign Language Curriculum
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-[#635955]">
             {activeModule.name} ({activeModule.handMode} fingerspelling) · {filteredLessons.length}{' '}
             lessons matching filter
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex rounded-lg border border-slate-800 bg-slate-950 p-1">
+          <div className="flex rounded-xl border border-[#EAE0CE] bg-[#FFFDF8] p-1">
             {SIGN_LANGUAGE_LIST.map((mod) => (
               <button
                 key={mod.code}
                 type="button"
                 onClick={() => onChangeSignLanguage(mod.code)}
-                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
                   signLanguage === mod.code
-                    ? 'bg-blue-600 text-white'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-[#2D2522] text-[#FFFDF8]'
+                    : 'text-[#635955] hover:bg-[#FDF4DC] hover:text-[#2D2522]'
                 }`}
               >
                 {mod.code}
@@ -252,10 +252,10 @@ export const LearnPage: React.FC<LearnPageProps> = ({
           <button
             type="button"
             onClick={() => setFingerspellLabOpen((v) => !v)}
-            className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+            className={`rounded-xl border px-3.5 py-2 text-xs font-semibold whitespace-nowrap ${
               fingerspellLabOpen
-                ? 'border-purple-500 bg-purple-950/60 text-purple-200'
-                : 'border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700'
+                ? 'border-[#DF9EB1] bg-[#FCE7EE] text-[#2D2522]'
+                : 'border-[#EAD4BA] bg-[#FDF5DC] text-[#2D2522] hover:bg-[#F9EAC1]'
             }`}
           >
             {fingerspellLabOpen ? 'Back to Category Lessons' : `${signLanguage} Fingerspelling A–Z`}
@@ -263,62 +263,62 @@ export const LearnPage: React.FC<LearnPageProps> = ({
         </div>
       </div>
 
-      {/* Tutor Bot / Character Selector */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+      {/* Featured Maya Card */}
+      <div className="rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9]/95 px-5 py-3.5">
         <BotSelectorBar activeBot={activeBot} onSelectBot={onSelectBot} compact />
       </div>
 
       {/* Category & Level Filter Bars (hidden when A-Z Fingerspelling Lab is open) */}
       {!fingerspellLabOpen ? (
-        <div className="flex flex-col gap-3 rounded-xl border border-slate-800 bg-slate-900/50 p-4">
+        <div className="flex flex-col gap-3 rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9] p-4">
           <div className="flex flex-wrap items-center gap-1.5">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`rounded-xl px-3 py-1.5 text-xs font-medium whitespace-nowrap ${
                   selectedCategory === cat
-                    ? 'bg-blue-600 text-white'
-                    : 'border border-slate-800 bg-slate-950 text-slate-400 hover:text-white'
+                    ? 'bg-gradient-to-r from-[#F6E2AA] to-[#F4D3DD] font-semibold text-[#2D2522]'
+                    : 'border border-[#EBE2D5] bg-[#FCF9F2] text-[#635955] hover:bg-[#FDF4DC] hover:text-[#2D2522]'
                 }`}
               >
                 {cat}
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EFE7DA] pt-3">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs text-slate-400 mr-1">Level</span>
+              <span className="text-xs text-[#8B7F79] mr-1">Level</span>
               {LEVELS.map((lvl) => (
                 <button
                   key={lvl}
                   type="button"
                   onClick={() => setSelectedLevel(lvl)}
-                  className={`rounded-md px-2.5 py-1 text-xs font-medium capitalize ${
+                  className={`rounded-lg px-2.5 py-1 text-xs font-medium capitalize ${
                     selectedLevel === lvl
-                      ? 'bg-indigo-600 text-white'
-                      : 'border border-slate-800 bg-slate-950 text-slate-400 hover:text-white'
+                      ? 'bg-[#2D2522] text-[#FFFDF8]'
+                      : 'border border-[#EBE2D5] bg-[#FCF9F2] text-[#635955] hover:text-[#2D2522]'
                   }`}
                 >
                   {lvl}
                 </button>
               ))}
             </div>
-            <div className="text-xs text-slate-400 tabular-nums">
+            <div className="text-xs text-[#8B7F79] tabular-nums">
               Lesson {lessonIndex + 1} of {Math.max(1, filteredLessons.length)}
             </div>
           </div>
         </div>
       ) : (
         /* Fingerspelling A-Z Interactive Grid */
-        <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-3">
+        <div className="rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-display text-sm font-semibold text-white">
+              <h2 className="font-display text-sm font-semibold text-[#2D2522]">
                 {signLanguage} Fingerspelling Alphabet ({activeModule.handMode})
               </h2>
-              <p className="text-xs text-slate-400">{activeModule.fingerspellingNotes}</p>
+              <p className="text-xs text-[#635955]">{activeModule.fingerspellingNotes}</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -330,10 +330,10 @@ export const LearnPage: React.FC<LearnPageProps> = ({
                   setActiveLetter(letter);
                   setIsPlaying(true);
                 }}
-                className={`h-9 w-9 rounded-lg font-mono text-xs font-semibold transition-colors ${
+                className={`h-9 w-9 rounded-xl font-mono text-xs font-semibold ${
                   activeLetter === letter
-                    ? 'bg-purple-600 text-white'
-                    : 'border border-slate-800 bg-slate-950 text-slate-300 hover:border-purple-500/50'
+                    ? 'bg-gradient-to-br from-[#F6E2AA] to-[#F4D3DD] text-[#2D2522] border border-[#DFBE78]'
+                    : 'border border-[#EBE2D5] bg-[#FCF9F2] text-[#635955] hover:border-[#DFBE78] hover:text-[#2D2522]'
                 }`}
               >
                 {letter}
@@ -345,9 +345,9 @@ export const LearnPage: React.FC<LearnPageProps> = ({
 
       {/* Main Lesson & Webcam Practice Grid */}
       <div className="grid gap-5 lg:grid-cols-12">
-        {/* Left: 3D Demonstration + Lesson Steps */}
+        {/* Left: 3D Maya Demonstration + Lesson Steps */}
         <div className="space-y-4 lg:col-span-7">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-4">
+          <div className="rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9] p-4 sm:p-5 space-y-4">
             <SignAvatar3D
               activeBot={activeBot}
               pose={activePose}
@@ -370,12 +370,12 @@ export const LearnPage: React.FC<LearnPageProps> = ({
               compact
             />
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EFE7DA] pt-3">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setIsPlaying((p) => !p)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#2D2522] px-3.5 py-2 text-xs font-semibold text-[#FFFDF8] hover:bg-[#463A35]"
                 >
                   <Play className="h-3.5 w-3.5" />
                   {isPlaying ? 'Pause' : 'Play'}
@@ -383,10 +383,10 @@ export const LearnPage: React.FC<LearnPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setSlowMode((s) => !s)}
-                  className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                  className={`rounded-xl border px-3 py-2 text-xs font-medium ${
                     slowMode
-                      ? 'border-indigo-500 bg-indigo-950/60 text-indigo-200'
-                      : 'border-slate-700 bg-slate-800 text-slate-200'
+                      ? 'border-[#DFBE78] bg-[#FDF1CB] text-[#2D2522]'
+                      : 'border-[#E7DCC9] bg-[#FDF8EB] text-[#635955] hover:text-[#2D2522]'
                   }`}
                 >
                   {slowMode ? 'Slow Motion (0.5x)' : 'Normal Speed (1x)'}
@@ -399,7 +399,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({
                     type="button"
                     disabled={lessonIndex === 0}
                     onClick={() => setLessonIndex((i) => Math.max(0, i - 1))}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-xl border border-[#E7DCC9] bg-[#FFFDF8] px-3 py-2 text-xs font-medium text-[#2D2522] hover:bg-[#FDF4DC] disabled:opacity-40"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     Previous
@@ -410,7 +410,7 @@ export const LearnPage: React.FC<LearnPageProps> = ({
                     onClick={() =>
                       setLessonIndex((i) => Math.min(filteredLessons.length - 1, i + 1))
                     }
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700 disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-xl border border-[#E7DCC9] bg-[#FFFDF8] px-3 py-2 text-xs font-medium text-[#2D2522] hover:bg-[#FDF4DC] disabled:opacity-40"
                   >
                     Next
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -420,39 +420,43 @@ export const LearnPage: React.FC<LearnPageProps> = ({
             </div>
 
             {!fingerspellLabOpen && (
-              <div className="space-y-3 border-t border-slate-800 pt-3">
+              <div className="space-y-3 border-t border-[#EFE7DA] pt-3">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <div className="text-xs text-slate-400">
+                    <div className="text-xs text-[#8B7F79]">
                       {currentLesson.category} · {currentLesson.level} ·{' '}
                       {currentVariant.twoHanded ? 'Two-handed' : 'One-handed'}
                     </div>
-                    <h2 className="mt-0.5 font-display text-lg font-bold text-white">
+                    <h2 className="mt-0.5 font-display text-lg font-bold text-[#2D2522]">
                       {currentLesson.word} ({currentLesson.gloss})
                     </h2>
-                    <p className="mt-1 text-xs text-slate-300">{currentLesson.meaning}</p>
+                    <p className="mt-1 text-xs text-[#635955]">{currentLesson.meaning}</p>
                   </div>
 
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={handleToggleFavorite}
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                      className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium ${
                         isFavorited
-                          ? 'border-rose-500/60 bg-rose-950/50 text-rose-200'
-                          : 'border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700'
+                          ? 'border-[#E6B2C2] bg-[#FCE8EE] text-[#8B3D54]'
+                          : 'border-[#E7DCC9] bg-[#FFFDF8] text-[#635955] hover:bg-[#FCF0F4]'
                       }`}
                     >
-                      <Heart className={`h-3.5 w-3.5 ${isFavorited ? 'fill-rose-400 text-rose-400' : ''}`} />
+                      <Heart
+                        className={`h-3.5 w-3.5 ${
+                          isFavorited ? 'fill-[#C66B82] text-[#C66B82]' : ''
+                        }`}
+                      />
                       {isFavorited ? 'Favorited' : 'Favorite'}
                     </button>
                     <button
                       type="button"
                       onClick={() => handleSaveScoreOrComplete(true)}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold ${
+                      className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold ${
                         isCompleted
-                          ? 'border border-emerald-500/40 bg-emerald-950/50 text-emerald-300'
-                          : 'bg-emerald-600 text-white hover:bg-emerald-500'
+                          ? 'border border-[#BDD9CA] bg-[#ECF6F0] text-[#35634D]'
+                          : 'bg-[#4A7C64] text-[#FFFDF8] hover:bg-[#3A6551]'
                       }`}
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
@@ -461,18 +465,18 @@ export const LearnPage: React.FC<LearnPageProps> = ({
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-slate-800 bg-slate-950/70 p-3 text-xs">
-                  <div className="font-semibold text-slate-200">Step-by-step instructions</div>
-                  <ol className="mt-1.5 list-decimal space-y-1 pl-4 text-slate-300">
+                <div className="rounded-xl border border-[#EDE3D4] bg-[#FCF9F2] p-3.5 text-xs">
+                  <div className="font-semibold text-[#2D2522]">Step-by-step instructions</div>
+                  <ol className="mt-1.5 list-decimal space-y-1 pl-4 text-[#635955]">
                     {currentVariant.steps.map((s, idx) => (
                       <li key={idx}>{s}</li>
                     ))}
                   </ol>
-                  <div className="mt-2 border-t border-slate-800 pt-2 text-slate-400">
+                  <div className="mt-2 border-t border-[#EAE0CE] pt-2 text-[#756A64]">
                     Non-manual expression: {currentVariant.nonManualCue}
                   </div>
                   {typeof bestScore === 'number' && (
-                    <div className="mt-1 text-blue-300 tabular-nums">
+                    <div className="mt-1 font-medium text-[#9A6826] tabular-nums">
                       Best webcam hand-shape score: {bestScore}%
                     </div>
                   )}
@@ -482,15 +486,15 @@ export const LearnPage: React.FC<LearnPageProps> = ({
           </div>
         </div>
 
-        {/* Right: MediaPipe Webcam Practice + AI Coach */}
+        {/* Right: MediaPipe Webcam Practice + Maya Coach */}
         <div className="space-y-4 lg:col-span-5">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-3">
-            <div className="flex items-center justify-between">
+          <div className="rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9] p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="font-display text-sm font-semibold text-white">
+                <h2 className="font-display text-sm font-semibold text-[#2D2522]">
                   Webcam Hand-Landmark Practice
                 </h2>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#8B7F79]">
                   Powered by MediaPipe Hand Landmarker (21 keypoints)
                 </p>
               </div>
@@ -498,10 +502,10 @@ export const LearnPage: React.FC<LearnPageProps> = ({
                 type="button"
                 disabled={landmarkerLoading}
                 onClick={webcamActive ? stopWebcamPractice : startWebcamPractice}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold ${
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold whitespace-nowrap ${
                   webcamActive
-                    ? 'bg-rose-600 text-white hover:bg-rose-500'
-                    : 'bg-purple-600 text-white hover:bg-purple-500'
+                    ? 'bg-[#B94D68] text-[#FFFDF8] hover:bg-[#9E3D55]'
+                    : 'bg-[#2D2522] text-[#FFFDF8] hover:bg-[#463A35]'
                 }`}
               >
                 {webcamActive ? (
@@ -511,14 +515,14 @@ export const LearnPage: React.FC<LearnPageProps> = ({
                   </>
                 ) : (
                   <>
-                    <Camera className="h-3.5 w-3.5" />
+                    <Camera className="h-3.5 w-3.5 text-[#F3D487]" />
                     {landmarkerLoading ? 'Loading Model...' : 'Practice with Webcam'}
                   </>
                 )}
               </button>
             </div>
 
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-slate-800 bg-slate-950">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#EDE3D4] bg-[#FDF6E7]">
               <video
                 ref={videoRef}
                 playsInline
@@ -530,48 +534,48 @@ export const LearnPage: React.FC<LearnPageProps> = ({
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover"
               />
               {!webcamActive && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center text-xs text-slate-400">
-                  <Camera className="h-6 w-6 text-slate-500" />
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center text-xs text-[#635955]">
+                  <Camera className="h-6 w-6 text-[#B68232]" />
                   <span>
-                    Click “Practice with Webcam” to compare your hand pose against the{' '}
-                    <strong className="text-slate-200">
+                    Click “Practice with Webcam” to compare your hand pose against{' '}
+                    <strong className="text-[#2D2522]">
                       {fingerspellLabOpen ? `Letter ${activeLetter}` : currentLesson.word}
-                    </strong>{' '}
-                    reference pose.
+                    </strong>
+                    .
                   </span>
                 </div>
               )}
             </div>
 
             {webcamError && (
-              <div className="flex items-start gap-2 rounded-lg border border-rose-500/40 bg-rose-950/40 px-3 py-2 text-xs text-rose-200">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+              <div className="flex items-start gap-2 rounded-xl border border-[#EBC0CB] bg-[#FDF0F3] px-3 py-2 text-xs text-[#8D3B50]">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#B94D68]" />
                 <span>{webcamError}</span>
               </div>
             )}
 
             {/* Similarity Score & Feedback */}
-            <div className="rounded-lg border border-slate-800 bg-slate-950/70 p-3">
+            <div className="rounded-xl border border-[#EDE3D4] bg-[#FCF9F2] p-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-white">{practiceFeedback}</span>
-                <span className="font-mono text-sm font-bold text-blue-400 tabular-nums">
+                <span className="text-xs font-semibold text-[#2D2522]">{practiceFeedback}</span>
+                <span className="font-mono text-sm font-bold text-[#9A6826] tabular-nums">
                   {similarityScore !== null ? `${similarityScore}%` : '—'}
                 </span>
               </div>
               {practiceDetail && (
-                <p className="mt-1 text-xs text-slate-400">{practiceDetail}</p>
+                <p className="mt-1 text-xs text-[#635955]">{practiceDetail}</p>
               )}
               {similarityScore !== null && !fingerspellLabOpen && (
                 <button
                   type="button"
                   onClick={() => handleSaveScoreOrComplete(similarityScore >= 75)}
-                  className="mt-2.5 inline-flex items-center gap-1.5 rounded-md border border-blue-500/40 bg-blue-950/40 px-3 py-1.5 text-xs font-medium text-blue-200 hover:bg-blue-900/50"
+                  className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl border border-[#EAD4BA] bg-[#FDF5DC] px-3 py-1.5 text-xs font-medium text-[#2D2522] hover:bg-[#F9EAC1]"
                 >
                   <RotateCcw className="h-3 w-3" />
                   Save Score ({similarityScore}%)
                 </button>
               )}
-              <p className="mt-2.5 border-t border-slate-800/80 pt-2 text-[11px] leading-relaxed text-slate-500">
+              <p className="mt-2.5 border-t border-[#EAE0CE] pt-2 text-[11px] leading-relaxed text-[#8B7F79]">
                 Honest accuracy note: Hand landmarks measure static finger shape only. Complete sign
                 communication also depends on trajectory movement, facial expressions, and body
                 posture.

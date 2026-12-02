@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
-  Copy,
   Check,
+  Copy,
   Mic,
   MicOff,
   PhoneOff,
@@ -113,7 +113,9 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
           recordHistory: false,
         });
         setIncomingTranslation(res);
-        setTranslationStatus(`Signing ${res.glossSequence.join(' ')} (${res.signLanguage})`);
+        setTranslationStatus(
+          `Signing ${(res.glossSequence ?? []).join(' ')} (${res.signLanguage})`
+        );
         setCaptionFeed((prev) => [
           ...prev.slice(-14),
           {
@@ -121,7 +123,7 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
             sender: senderName,
             direction: 'incoming',
             text,
-            gloss: res.glossSequence.join(' '),
+            gloss: (res.glossSequence ?? []).join(' '),
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           },
         ]);
@@ -321,7 +323,9 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
           if (remoteVideoRef.current) remoteVideoRef.current.srcObject = null;
         } else if (msg.type === 'rtc-offer') {
           const pc = setupPeerConnection(cleanRoom, false, ws);
-          await pc.setRemoteDescription(new RTCSessionDescription(msg.payload as RTCSessionDescriptionInit));
+          await pc.setRemoteDescription(
+            new RTCSessionDescription(msg.payload as RTCSessionDescriptionInit)
+          );
           const answer = await pc.createAnswer();
           await pc.setLocalDescription(answer);
           ws.send(
@@ -337,7 +341,9 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
             new RTCSessionDescription(msg.payload as RTCSessionDescriptionInit)
           );
         } else if (msg.type === 'rtc-ice' && pcRef.current) {
-          await pcRef.current.addIceCandidate(new RTCIceCandidate(msg.payload as RTCIceCandidateInit));
+          await pcRef.current.addIceCandidate(
+            new RTCIceCandidate(msg.payload as RTCIceCandidateInit)
+          );
         } else if (msg.type === 'caption-relay') {
           const p = msg.payload as { sender: string; text: string };
           if (p?.text) {
@@ -356,7 +362,6 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
 
     const payload = { sender: displayName, text: clean };
 
-    // Prefer WebRTC DataChannel; fallback to WebSocket signaling relay if NAT blocks P2P
     if (dcRef.current && dcRef.current.readyState === 'open') {
       dcRef.current.send(JSON.stringify(payload));
     } else if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN && activeRoomId) {
@@ -450,14 +455,14 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
   return (
     <div className="space-y-5">
       {/* Room Header & Controls */}
-      <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-slate-900/50 p-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 rounded-3xl border border-[#EADEC9] bg-gradient-to-r from-[#FDF6E1] via-[#FFFDF9] to-[#FCF0F4] p-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="font-display text-xl font-bold text-white">
+          <h1 className="font-display text-2xl font-bold text-[#2D2522]">
             Live Call Mode — Accessible WebRTC Studio
           </h1>
-          <p className="text-xs text-slate-400">
-            Transmits speech captions & gloss metadata over WebRTC DataChannel; renders 3D sign
-            output locally.
+          <p className="mt-0.5 text-xs text-[#635955]">
+            Transmits speech captions & gloss metadata over WebRTC DataChannel; Maya renders 3D
+            sign output locally.
           </p>
         </div>
 
@@ -467,9 +472,9 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
               <button
                 type="button"
                 onClick={() => joinRoom(generateRoomCode())}
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500 whitespace-nowrap"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#2D2522] px-4 py-2 text-xs font-semibold text-[#FFFDF8] hover:bg-[#463A35] whitespace-nowrap"
               >
-                <UserPlus className="h-3.5 w-3.5" />
+                <UserPlus className="h-3.5 w-3.5 text-[#F3D487]" />
                 Create Call Room
               </button>
               <div className="flex items-center gap-1.5">
@@ -478,13 +483,13 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
                   value={roomInput}
                   onChange={(e) => setRoomInput(e.target.value.toUpperCase())}
                   placeholder="Room ID (e.g. AB12CD)"
-                  className="w-40 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-xs text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+                  className="w-40 rounded-xl border border-[#E6DACA] bg-[#FFFFFF] px-3 py-2 font-mono text-xs text-[#2D2522] placeholder-[#A3968E] focus:border-[#C79546] focus:outline-none"
                 />
                 <button
                   type="button"
                   disabled={!roomInput.trim()}
                   onClick={() => joinRoom(roomInput)}
-                  className="rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-700 disabled:opacity-40 whitespace-nowrap"
+                  className="rounded-xl border border-[#EAD4BA] bg-[#FDF5DC] px-3.5 py-2 text-xs font-semibold text-[#2D2522] hover:bg-[#F9EAC1] disabled:opacity-40 whitespace-nowrap"
                 >
                   Join
                 </button>
@@ -492,15 +497,15 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
             </>
           ) : (
             <>
-              <div className="flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs">
+              <div className="flex items-center gap-2 rounded-xl border border-[#E7DCCB] bg-[#FFFDF8] px-3 py-1.5 text-xs">
                 <Wifi
                   className={`h-3.5 w-3.5 ${
-                    connectionState === 'connected' ? 'text-emerald-400' : 'text-amber-400'
+                    connectionState === 'connected' ? 'text-[#4A7C64]' : 'text-[#C8892B]'
                   }`}
                 />
-                <span className="font-mono font-semibold text-white">{activeRoomId}</span>
-                <span className="text-slate-400">·</span>
-                <span className="text-slate-300">
+                <span className="font-mono font-semibold text-[#2D2522]">{activeRoomId}</span>
+                <span className="text-[#8B7F79]">·</span>
+                <span className="text-[#635955]">
                   {dataChannelReady
                     ? 'DataChannel Open'
                     : peers.length > 1
@@ -512,16 +517,20 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
               <button
                 type="button"
                 onClick={copyInviteLink}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-slate-700 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#EAD4BA] bg-[#FDF5DC] px-3 py-2 text-xs font-medium text-[#2D2522] hover:bg-[#F9EAC1] whitespace-nowrap"
               >
-                {copiedLink ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedLink ? (
+                  <Check className="h-3.5 w-3.5 text-[#4A7C64]" />
+                ) : (
+                  <Copy className="h-3.5 w-3.5" />
+                )}
                 {copiedLink ? 'Link Copied' : 'Copy Invite'}
               </button>
 
               <button
                 type="button"
                 onClick={cleanupCall}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-rose-500 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#B94D68] px-3.5 py-2 text-xs font-semibold text-[#FFFDF8] hover:bg-[#9E3D55] whitespace-nowrap"
               >
                 <PhoneOff className="h-3.5 w-3.5" />
                 Leave Call
@@ -531,23 +540,23 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
         </div>
       </div>
 
-      {/* Bot / Character + Target Sign Language */}
-      <div className="grid gap-4 rounded-xl border border-slate-800 bg-slate-900/50 p-4 lg:grid-cols-12 lg:items-center">
+      {/* Maya + Target Sign Language */}
+      <div className="grid gap-4 rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9] p-4 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-8">
           <BotSelectorBar activeBot={activeBot} onSelectBot={onSelectBot} compact />
         </div>
         <div className="lg:col-span-4 lg:text-right">
-          <div className="mb-1.5 text-xs text-slate-400">Incoming Sign Output Language</div>
-          <div className="inline-flex rounded-lg border border-slate-800 bg-slate-950 p-1">
+          <div className="mb-1.5 text-xs text-[#8B7F79]">Incoming Sign Output Language</div>
+          <div className="inline-flex rounded-xl border border-[#EAE0CE] bg-[#FCF9F2] p-1">
             {SIGN_LANGUAGE_LIST.map((mod) => (
               <button
                 key={mod.code}
                 type="button"
                 onClick={() => onChangeSignLanguage(mod.code)}
-                className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${
                   signLanguage === mod.code
-                    ? 'bg-blue-600 text-white'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-[#2D2522] text-[#FFFDF8]'
+                    : 'text-[#635955] hover:bg-[#FDF4DC] hover:text-[#2D2522]'
                 }`}
               >
                 {mod.code}
@@ -558,19 +567,19 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
       </div>
 
       {mediaError && (
-        <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-950/30 px-4 py-2.5 text-xs text-amber-200">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+        <div className="flex items-start gap-2 rounded-xl border border-[#EBD2AD] bg-[#FDF5E2] px-4 py-2.5 text-xs text-[#7B521A]">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#B68232]" />
           <span>{mediaError}</span>
         </div>
       )}
 
-      {/* Main Call Grid: Participant Videos + Local AI Signing Avatar */}
+      {/* Main Call Grid: Participant Videos + Local Maya Signing Avatar */}
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Video Tiles + Controls */}
         <div className="space-y-4 lg:col-span-6">
           <div className="grid gap-4 sm:grid-cols-2">
             {/* Local Video */}
-            <div className="relative aspect-video overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+            <div className="relative aspect-video overflow-hidden rounded-2xl border border-[#EBE2D5] bg-[#FAF4E8]">
               <video
                 ref={localVideoRef}
                 autoPlay
@@ -579,18 +588,18 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
                 className="h-full w-full object-cover"
               />
               {(!activeRoomId || !camEnabled) && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-slate-950/90 text-xs text-slate-400">
-                  <VideoOff className="h-5 w-5 text-slate-500" />
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-[#FAF4E8]/95 text-xs text-[#7A6F69]">
+                  <VideoOff className="h-5 w-5 text-[#A3968E]" />
                   <span>{activeRoomId ? 'Camera muted' : 'Local preview inactive'}</span>
                 </div>
               )}
-              <div className="absolute bottom-2 left-2 rounded-md bg-slate-950/85 px-2 py-1 text-[11px] font-medium text-white">
+              <div className="absolute bottom-2 left-2 rounded-lg bg-[#2D2522]/85 px-2 py-1 text-[11px] font-medium text-[#FFFDF8]">
                 {displayName} (You)
               </div>
             </div>
 
             {/* Remote Video */}
-            <div className="relative aspect-video overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+            <div className="relative aspect-video overflow-hidden rounded-2xl border border-[#EBE2D5] bg-[#FDF3F6]">
               <video
                 ref={remoteVideoRef}
                 autoPlay
@@ -598,7 +607,7 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
                 className="h-full w-full object-cover"
               />
               {peers.length < 2 && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/90 p-3 text-center text-xs text-slate-400">
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#FDF3F6]/95 p-3 text-center text-xs text-[#7A6F69]">
                   <span>
                     {activeRoomId
                       ? 'Open this invite link in a second tab or test with Demo Partner below.'
@@ -606,41 +615,49 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
                   </span>
                 </div>
               )}
-              <div className="absolute bottom-2 left-2 rounded-md bg-slate-950/85 px-2 py-1 text-[11px] font-medium text-white">
+              <div className="absolute bottom-2 left-2 rounded-lg bg-[#2D2522]/85 px-2 py-1 text-[11px] font-medium text-[#FFFDF8]">
                 Remote Participant
               </div>
             </div>
           </div>
 
           {/* Webcam/Mic + Outgoing Speech Captions */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-3">
+          <div className="rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   disabled={!localStreamRef.current}
                   onClick={() => toggleMediaTrack('video')}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-white hover:bg-slate-700 disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7DCC9] bg-[#FDF8EB] px-3 py-2 text-xs font-medium text-[#2D2522] hover:bg-[#F9ECC3] disabled:opacity-40"
                 >
-                  {camEnabled ? <Video className="h-3.5 w-3.5" /> : <VideoOff className="h-3.5 w-3.5 text-rose-400" />}
+                  {camEnabled ? (
+                    <Video className="h-3.5 w-3.5" />
+                  ) : (
+                    <VideoOff className="h-3.5 w-3.5 text-[#B94D68]" />
+                  )}
                   {camEnabled ? 'Cam On' : 'Cam Off'}
                 </button>
                 <button
                   type="button"
                   disabled={!localStreamRef.current}
                   onClick={() => toggleMediaTrack('audio')}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-medium text-white hover:bg-slate-700 disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7DCC9] bg-[#FDF8EB] px-3 py-2 text-xs font-medium text-[#2D2522] hover:bg-[#F9ECC3] disabled:opacity-40"
                 >
-                  {micEnabled ? <Mic className="h-3.5 w-3.5" /> : <MicOff className="h-3.5 w-3.5 text-rose-400" />}
+                  {micEnabled ? (
+                    <Mic className="h-3.5 w-3.5" />
+                  ) : (
+                    <MicOff className="h-3.5 w-3.5 text-[#B94D68]" />
+                  )}
                   {micEnabled ? 'Mic On' : 'Mic Off'}
                 </button>
                 <button
                   type="button"
                   onClick={toggleLiveSpeechCaptions}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold ${
                     speechCaptionsOn
-                      ? 'bg-emerald-600 text-white'
-                      : 'border border-slate-700 bg-slate-950 text-slate-200 hover:bg-slate-800'
+                      ? 'bg-[#4A7C64] text-[#FFFDF8]'
+                      : 'border border-[#E7DCC9] bg-[#FFFDF8] text-[#2D2522] hover:bg-[#FDF4DC]'
                   }`}
                 >
                   <Mic className="h-3.5 w-3.5" />
@@ -651,7 +668,7 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
               <button
                 type="button"
                 onClick={triggerDemoPartner}
-                className="rounded-lg border border-indigo-500/40 bg-indigo-950/40 px-3 py-2 text-xs font-semibold text-indigo-300 hover:bg-indigo-900/60 whitespace-nowrap"
+                className="rounded-xl border border-[#EBD1DA] bg-[#FCF0F4] px-3 py-2 text-xs font-semibold text-[#8B475C] hover:bg-[#F8E2E9] whitespace-nowrap"
               >
                 Simulate Partner Speech
               </button>
@@ -669,12 +686,12 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
                 value={outgoingDraft}
                 onChange={(e) => setOutgoingDraft(e.target.value)}
                 placeholder="Send live speech caption over WebRTC DataChannel..."
-                className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+                className="flex-1 rounded-xl border border-[#E6DACA] bg-[#FFFFFF] px-3 py-2 text-xs text-[#2D2522] placeholder-[#A3968E] focus:border-[#C79546] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={!outgoingDraft.trim()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-500 disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#2D2522] px-3.5 py-2 text-xs font-semibold text-[#FFFDF8] hover:bg-[#463A35] disabled:opacity-40"
               >
                 <Send className="h-3.5 w-3.5" />
                 Send
@@ -682,22 +699,22 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
             </form>
 
             {/* Live Caption Transcript */}
-            <div className="max-h-44 space-y-2 overflow-y-auto rounded-lg border border-slate-800 bg-slate-950/70 p-3">
+            <div className="max-h-44 space-y-2 overflow-y-auto rounded-xl border border-[#EDE3D4] bg-[#FCF9F2] p-3">
               {captionFeed.length === 0 ? (
-                <p className="text-xs text-slate-500">
-                  Live captions will appear here. Use “Simulate Partner Speech” or join with a second
-                  browser tab to test incoming speech-to-sign translation.
+                <p className="text-xs text-[#8B7F79]">
+                  Live captions will appear here. Use “Simulate Partner Speech” or join with a
+                  second browser tab to test incoming speech-to-sign translation.
                 </p>
               ) : (
                 captionFeed.map((msg) => (
                   <div key={msg.id} className="text-xs">
-                    <div className="flex items-center justify-between text-[11px] text-slate-400">
-                      <span className="font-semibold text-slate-200">{msg.sender}</span>
+                    <div className="flex items-center justify-between text-[11px] text-[#8B7F79]">
+                      <span className="font-semibold text-[#2D2522]">{msg.sender}</span>
                       <span className="tabular-nums">{msg.timestamp}</span>
                     </div>
-                    <p className="mt-0.5 text-slate-100">{msg.text}</p>
+                    <p className="mt-0.5 text-[#524640]">{msg.text}</p>
                     {msg.gloss && (
-                      <p className="font-mono text-[11px] text-blue-400">{msg.gloss}</p>
+                      <p className="font-mono text-[11px] text-[#9A6826]">{msg.gloss}</p>
                     )}
                   </div>
                 ))
@@ -706,14 +723,14 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
           </div>
         </div>
 
-        {/* Right: AI Signing Assistant Rendering Incoming Speech Locally */}
+        {/* Right: Maya Signing Assistant Rendering Incoming Speech Locally */}
         <div className="space-y-3 lg:col-span-6">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-3">
+          <div className="rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9] p-4 space-y-3">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-white">
-                Local AI Signing Interpreter ({signLanguage})
+              <span className="font-semibold text-[#2D2522]">
+                Local Maya Interpreter ({signLanguage})
               </span>
-              <span className="text-slate-400">{translationStatus}</span>
+              <span className="text-[#8B7F79]">{translationStatus}</span>
             </div>
 
             <SignAvatar3D
@@ -727,15 +744,16 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
               caption={
                 incomingTranslation
                   ? `${incomingTranslation.englishPivot || ''} — [${(incomingTranslation.glossSequence ?? []).join(' ')}]`
-                  : 'Incoming participant speech will be signed locally here.'
+                  : 'Incoming participant speech will be signed locally by Maya here.'
               }
               highContrastCaptions={highContrastCaptions}
               showGlossOverlay={showGlossOverlay}
             />
 
-            <p className="text-[11px] leading-relaxed text-slate-400">
-              Architecture note: This prototype uses WebSocket signaling (<code className="font-mono text-slate-300">/ws</code>)
-              with public Google STUN for peer-to-peer WebRTC media and DataChannel captions. Cross-firewall enterprise deployments require adding a TURN relay server.
+            <p className="text-[11px] leading-relaxed text-[#7A6F69]">
+              Architecture note: Uses WebSocket signaling (<code className="font-mono text-[#2D2522]">/ws</code>)
+              with public Google STUN for peer-to-peer WebRTC media and DataChannel captions.
+              Cross-firewall enterprise deployments require adding a TURN relay server.
             </p>
           </div>
         </div>

@@ -139,7 +139,7 @@ async function startServer() {
 
   // Conversational AI Assistant endpoint
   app.post('/api/assistant', async (req, res) => {
-    const { message, signLanguage = 'ASL', activeBot = 'kai', context, history } = req.body || {};
+    const { message, signLanguage = 'ASL', activeBot = 'maya', context, history } = req.body || {};
 
     if (typeof message !== 'string' || !message.trim()) {
       res.status(400).json({ error: 'Assistant prompt cannot be empty.' });
@@ -149,7 +149,7 @@ async function startServer() {
     const safeSignLang: SignLanguageCode = VALID_SIGN_LANGS.includes(signLanguage)
       ? signLanguage
       : 'ASL';
-    const safeBot: BotCharacterId = VALID_BOTS.includes(activeBot) ? activeBot : 'kai';
+    const safeBot: BotCharacterId = VALID_BOTS.includes(activeBot) ? activeBot : 'maya';
 
     try {
       const result = await runAssistantChat({

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Bot, Send, Sparkles, Loader2 } from 'lucide-react';
+import { Loader2, Send, Sparkles } from 'lucide-react';
 import { askAssistant } from '../services/translationEngine';
-import { BOT_CHARACTERS } from '../signLanguages/characters';
+import { PRIMARY_BOT } from '../signLanguages/characters';
 import { BotCharacterId, SignLanguageCode } from '../signLanguages/types';
 
 interface ChatMessage {
@@ -36,12 +36,12 @@ export const AssistantPanel: React.FC<AssistantPanelProps> = ({
   onSwitchLanguage,
   onUseSuggestedPhrase,
 }) => {
-  const bot = BOT_CHARACTERS[activeBot] ?? BOT_CHARACTERS.kai;
+  const maya = PRIMARY_BOT;
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'welcome',
       role: 'assistant',
-      text: `Hi! I'm the SignBridge AI Coach working with ${bot.name}. Ask me how to perform a sign, why a word used fingerspelling, or try a quick action below.`,
+      text: `Hi! I'm Maya's Sign Coach. Ask how to shape a sign, why a word uses fingerspelling, or tap a quick guide below.`,
     },
   ]);
   const [input, setInput] = useState('');
@@ -138,30 +138,33 @@ export const AssistantPanel: React.FC<AssistantPanelProps> = ({
   ];
 
   return (
-    <div className="flex h-full flex-col rounded-xl border border-slate-800 bg-slate-950/80">
-      <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
+    <div className="flex h-full flex-col rounded-2xl border border-[#EBE2D5] bg-[#FFFDF9]/95 shadow-xs">
+      <div className="flex items-center justify-between border-b border-[#EFE7DA] px-4 py-3.5">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400">
-            <Bot className="h-4 w-4" />
-          </div>
+          <img
+            src={maya.portraitUrl}
+            alt={maya.name}
+            referrerPolicy="no-referrer"
+            className="h-9 w-9 rounded-xl border border-[#EAD8B6] object-cover object-top"
+          />
           <div>
-            <h3 className="text-sm font-semibold text-white">AI Sign Coach</h3>
-            <p className="text-xs text-slate-400">
-              Paired with {bot.name} · {signLanguage}
+            <h3 className="text-sm font-semibold text-[#2D2522]">Maya Sign Coach</h3>
+            <p className="text-xs text-[#8B7F79]">
+              {signLanguage} guide & grammar tips
             </p>
           </div>
         </div>
-        <Sparkles className="h-4 w-4 text-indigo-400" aria-hidden="true" />
+        <Sparkles className="h-4 w-4 text-[#B68232]" aria-hidden="true" />
       </div>
 
       {/* Quick Actions */}
-      <div className="flex flex-wrap gap-1.5 border-b border-slate-800/80 px-3 py-2.5">
+      <div className="flex flex-wrap gap-1.5 border-b border-[#EFE7DA] bg-[#FDF8EC]/60 px-3 py-2.5">
         {quickActions.map((qa) => (
           <button
             key={qa.label}
             type="button"
             onClick={qa.onClick}
-            className="whitespace-nowrap rounded-lg border border-slate-700/80 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-blue-500/60 hover:bg-slate-800 hover:text-white"
+            className="whitespace-nowrap rounded-xl border border-[#EAE0CE] bg-[#FFFDF8] px-2.5 py-1.5 text-xs font-medium text-[#524640] hover:border-[#DFC697] hover:bg-[#FDF4DC] hover:text-[#2D2522]"
           >
             {qa.label}
           </button>
@@ -178,10 +181,10 @@ export const AssistantPanel: React.FC<AssistantPanelProps> = ({
             }`}
           >
             <div
-              className={`max-w-[90%] rounded-xl px-3.5 py-2.5 text-xs leading-relaxed ${
+              className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
                 msg.role === 'user'
-                  ? 'bg-blue-600 text-white'
-                  : 'border border-slate-800 bg-slate-900 text-slate-200'
+                  ? 'bg-[#2D2522] text-[#FFFDF8]'
+                  : 'border border-[#EDE3D5] bg-gradient-to-br from-[#FDF7E7] to-[#FDF1F4] text-[#2D2522]'
               }`}
             >
               {msg.text}
@@ -190,7 +193,7 @@ export const AssistantPanel: React.FC<AssistantPanelProps> = ({
               <button
                 type="button"
                 onClick={() => onUseSuggestedPhrase(msg.suggestedPhrase!)}
-                className="mt-1.5 rounded-md border border-indigo-500/40 bg-indigo-950/50 px-2.5 py-1 text-[11px] font-medium text-indigo-300 hover:bg-indigo-900/60"
+                className="mt-1.5 rounded-xl border border-[#E9CED7] bg-[#FDF0F4] px-2.5 py-1 text-[11px] font-medium text-[#8B475C] hover:bg-[#F9E1E8]"
               >
                 Try phrase: “{msg.suggestedPhrase}”
               </button>
@@ -198,13 +201,13 @@ export const AssistantPanel: React.FC<AssistantPanelProps> = ({
           </div>
         ))}
         {loading && (
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400" />
-            <span>Analyzing sign grammar...</span>
+          <div className="flex items-center gap-2 text-xs text-[#7A6F69]">
+            <Loader2 className="h-3.5 w-3.5 animate-spin text-[#B68232]" />
+            <span>Maya is reviewing sign grammar...</span>
           </div>
         )}
         {error && (
-          <div className="rounded-lg border border-rose-500/30 bg-rose-950/40 px-3 py-2 text-xs text-rose-200">
+          <div className="rounded-xl border border-[#EBC0CB] bg-[#FDF0F3] px-3 py-2 text-xs text-[#8D3B50]">
             {error}
           </div>
         )}
@@ -216,20 +219,20 @@ export const AssistantPanel: React.FC<AssistantPanelProps> = ({
           e.preventDefault();
           sendPrompt(input);
         }}
-        className="flex items-center gap-2 border-t border-slate-800 p-3"
+        className="flex items-center gap-2 border-t border-[#EFE7DA] p-3"
       >
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask about a sign, grammar, or alternative phrase..."
-          className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none"
+          placeholder="Ask about a sign, grammar, or phrase..."
+          className="flex-1 rounded-xl border border-[#E6DACA] bg-[#FFFFFF] px-3 py-2 text-xs text-[#2D2522] placeholder-[#A3968E] focus:border-[#C79546] focus:outline-none"
         />
         <button
           type="submit"
           disabled={!input.trim() || loading}
-          aria-label="Send message to AI Sign Coach"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white transition-colors hover:bg-blue-500 disabled:opacity-40"
+          aria-label="Send message to Maya Sign Coach"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#2D2522] text-[#FFFDF8] hover:bg-[#463A35] disabled:opacity-40"
         >
           <Send className="h-3.5 w-3.5" />
         </button>

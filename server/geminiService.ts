@@ -129,20 +129,53 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise
   });
 }
 
+const CACHE_TTL_MS = 15 * 60 * 1000;
+const MAX_CACHE_ENTRIES = 200;
+const translationCache = new Map<string, { expiresAt: number; data: TranslationResponse }>();
+const inflightTranslations = new Map<string, Promise<TranslationResponse>>();
+const modelCooldownUntil = new Map<string, number>();
+
+function getCachedTranslation(key: string): TranslationResponse | null {
+  const hit = translationCache.get(key);
+  if (!hit) return null;
+  if (Date.now() > hit.expiresAt) {
+    translationCache.delete(key);
+    return null;
+  }
+  return hit.data;
+}
+
+function setCachedTranslation(key: string, data: TranslationResponse): void {
+  if (translationCache.size >= MAX_CACHE_ENTRIES) {
+    const oldestKey = translationCache.keys().next().value;
+    if (oldestKey) translationCache.delete(oldestKey);
+  }
+  translationCache.set(key, { expiresAt: Date.now() + CACHE_TTL_MS, data });
+}
+
+function getAvailableModels(): string[] {
+  const now = Date.now();
+  const candidates = ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'];
+  return candidates.filter((m) => (modelCooldownUntil.get(m) ?? 0) <= now);
+}
+
 async function generateWithRetry(
   ai: GoogleGenAI,
   buildParams: (model: string) => Parameters<GoogleGenAI['models']['generateContent']>[0]
 ) {
-  // Fast real-time flash-lite first, with gemini-4-hydrogen backup, bounded by per-attempt timeout
-  const attempts: { model: string; timeoutMs: number; delayMs: number }[] = [
-    { model: 'gemini-3.1-flash-lite', timeoutMs: 8500, delayMs: 250 },
-    { model: 'gemini-4-hydrogen', timeoutMs: 9500, delayMs: 350 },
-    { model: 'gemini-3.1-flash-lite', timeoutMs: 8500, delayMs: 0 },
-  ];
+  const availableModels = getAvailableModels();
+  if (availableModels.length === 0) {
+    const err = new Error(
+      'Gemini AI service is temporarily experiencing high demand. Please retry in a few seconds.'
+    ) as Error & { statusCode?: number };
+    err.statusCode = 503;
+    throw err;
+  }
 
   let lastErr: unknown;
-  for (let i = 0; i < attempts.length; i++) {
-    const { model, timeoutMs, delayMs } = attempts[i];
+  for (let i = 0; i < availableModels.length; i++) {
+    const model = availableModels[i];
+    const timeoutMs = model === 'gemini-4-hydrogen' ? 9500 : 8500;
     try {
       return await withTimeout(
         ai.models.generateContent(buildParams(model)),
@@ -152,15 +185,24 @@ async function generateWithRetry(
     } catch (err) {
       lastErr = err;
       const mapped = mapGeminiError(err);
-      console.warn(
-        `[SignBridge Gemini] Attempt ${i + 1} (${model}) failed (${mapped.status}): ${mapped.message}`
-      );
-      if (mapped.missingKey || !mapped.transient || i === attempts.length - 1) {
+
+      if (mapped.status === 429) {
+        modelCooldownUntil.set(model, Date.now() + 45_000);
+      } else if (mapped.status === 503) {
+        modelCooldownUntil.set(model, Date.now() + 15_000);
+      }
+
+      if (mapped.missingKey) {
+        console.error(`[SignBridge Gemini] Configuration error: ${mapped.message}`);
         throw err;
       }
-      if (delayMs > 0) {
-        await new Promise((r) => setTimeout(r, delayMs));
+      if (!mapped.transient || i === availableModels.length - 1) {
+        throw err;
       }
+
+      // Exponential backoff with small jitter before falling back to secondary model
+      const backoffMs = 700 * (i + 1) + Math.floor(Math.random() * 200);
+      await new Promise((r) => setTimeout(r, backoffMs));
     }
   }
   throw lastErr;
@@ -325,8 +367,11 @@ function buildDeterministicFallback(params: {
     }
   }
 
-  // Apply basic ISL SOV vs ASL/BSL topic-comment ordering
-  const glossSequence = [...timeList, ...coreList, ...whList];
+  // Apply basic ISL SOV vs ASL/BSL topic-comment ordering and collapse adjacent duplicates
+  const rawOrdered = [...timeList, ...coreList, ...whList];
+  const glossSequence = rawOrdered.filter(
+    (token, idx) => idx === 0 || token !== rawOrdered[idx - 1]
+  );
   if (glossSequence.length === 0) {
     const fallbackWord = cleanText.replace(/[^a-zA-Z]/g, '').toUpperCase();
     if (fallbackWord) glossSequence.push(fallbackWord);
@@ -363,29 +408,42 @@ export async function runTranslationPipeline(params: {
 }): Promise<TranslationResponse> {
   const ai = getGeminiClient();
   const cleanText = params.text.trim();
-  const targetModule = getSignLanguageModule(params.signLanguage);
-  const availableGlosses = Object.keys(targetModule.lexicon).join(', ');
-  const spokenLangInfo = SPOKEN_LANGUAGES.find((l) => l.code === params.spokenLanguage);
+  const cacheKey = `${params.signLanguage}::${params.spokenLanguage}::${cleanText.toLowerCase()}`;
 
-  const systemInstruction = [
-    `You are the SignBridge AI linguistic translation engine.`,
-    `Execute this strict linguistic pipeline:`,
-    `1. Language Detection: Identify the actual spoken language of the user's input (hint: "${spokenLangInfo?.name ?? 'Auto-Detect'}").`,
-    `2. Pivot Translation: Translate the input cleanly into natural English (the pivot language).`,
-    `3. Sign Gloss Conversion for ${targetModule.name} (${targetModule.code}):`,
-    `   - Remember: ${targetModule.code} is an independent visual language, NOT word-for-word English.`,
-    `   - Word order rule: ${targetModule.grammarRules.wordOrder}`,
-    `   - Tense placement: ${targetModule.grammarRules.tenseMarkerPlacement}`,
-    `   - Question format: ${targetModule.grammarRules.questionFormat}`,
-    `   - Negation rule: ${targetModule.grammarRules.negationRule}`,
-    `   - Additional rules: ${targetModule.grammarRules.glossNotes.join(' ')}`,
-    `4. Preferred verified gloss vocabulary (use these exact uppercase gloss tokens whenever semantically accurate):`,
-    `   [${availableGlosses}]`,
-    `   - For any proper noun, name, or concept not in the list above, output a clean single uppercase word token (e.g. "BANGALORE", "RIYA", "COMPUTER") so the SignBridge renderer will honestly fingerspell it.`,
-    `   - Do NOT invent fake compound tokens that aren't in the list unless standard.`,
-  ].join('\n');
+  const cached = getCachedTranslation(cacheKey);
+  if (cached) {
+    return { ...cached, timestamp: new Date().toISOString() };
+  }
 
-  try {
+  const inflight = inflightTranslations.get(cacheKey);
+  if (inflight) {
+    return inflight;
+  }
+
+  const runPromise = (async (): Promise<TranslationResponse> => {
+    const targetModule = getSignLanguageModule(params.signLanguage);
+    const availableGlosses = Object.keys(targetModule.lexicon).join(', ');
+    const spokenLangInfo = SPOKEN_LANGUAGES.find((l) => l.code === params.spokenLanguage);
+
+    const systemInstruction = [
+      `You are the SignBridge AI linguistic translation engine.`,
+      `Execute this strict linguistic pipeline:`,
+      `1. Language Detection: Identify the actual spoken language of the user's input (hint: "${spokenLangInfo?.name ?? 'Auto-Detect'}").`,
+      `2. Pivot Translation: Translate the input cleanly into natural English (the pivot language).`,
+      `3. Sign Gloss Conversion for ${targetModule.name} (${targetModule.code}):`,
+      `   - Remember: ${targetModule.code} is an independent visual language, NOT word-for-word English.`,
+      `   - Word order rule: ${targetModule.grammarRules.wordOrder}`,
+      `   - Tense placement: ${targetModule.grammarRules.tenseMarkerPlacement}`,
+      `   - Question format: ${targetModule.grammarRules.questionFormat}`,
+      `   - Negation rule: ${targetModule.grammarRules.negationRule}`,
+      `   - Additional rules: ${targetModule.grammarRules.glossNotes.join(' ')}`,
+      `4. Preferred verified gloss vocabulary (use these exact uppercase gloss tokens whenever semantically accurate):`,
+      `   [${availableGlosses}]`,
+      `   - For any proper noun, name, or concept not in the list above, output a clean single uppercase word token (e.g. "BANGALORE", "RIYA", "COMPUTER") so the SignBridge renderer will honestly fingerspell it.`,
+      `   - Do NOT invent fake compound tokens that aren't in the list unless standard.`,
+    ].join('\n');
+
+    try {
     const response = await generateWithRetry(ai, (model) => {
       const baseConfig = {
         systemInstruction,
@@ -462,31 +520,41 @@ export async function runTranslationPipeline(params: {
       params.signLanguage
     );
 
-    return {
-      originalText: cleanText,
-      detectedLanguageCode: parsed.detectedLanguageCode || 'en',
-      detectedLanguageName: parsed.detectedLanguageName || 'English',
-      englishPivot: parsed.englishPivot || cleanText,
-      signLanguage: params.signLanguage,
-      glossSequence: normalizedGlosses,
-      nonManualMarkers: Array.isArray(parsed.nonManualMarkers) ? parsed.nonManualMarkers : [],
-      grammarExplanation: parsed.grammarExplanation || '',
-      steps,
-      supportedCount,
-      fingerspelledCount,
-      timestamp: new Date().toISOString(),
-    };
-  } catch (err) {
-    const mapped = mapGeminiError(err);
-    if (!mapped.missingKey && mapped.transient) {
-      const fallback = buildDeterministicFallback(params);
-      if (fallback && fallback.steps.length > 0) {
-        return fallback;
+      const result: TranslationResponse = {
+        originalText: cleanText,
+        detectedLanguageCode: parsed.detectedLanguageCode || 'en',
+        detectedLanguageName: parsed.detectedLanguageName || 'English',
+        englishPivot: parsed.englishPivot || cleanText,
+        signLanguage: params.signLanguage,
+        glossSequence: normalizedGlosses,
+        nonManualMarkers: Array.isArray(parsed.nonManualMarkers) ? parsed.nonManualMarkers : [],
+        grammarExplanation: parsed.grammarExplanation || '',
+        steps,
+        supportedCount,
+        fingerspelledCount,
+        timestamp: new Date().toISOString(),
+      };
+      setCachedTranslation(cacheKey, result);
+      return result;
+    } catch (err) {
+      const mapped = mapGeminiError(err);
+      if (!mapped.missingKey && mapped.transient) {
+        const fallback = buildDeterministicFallback(params);
+        if (fallback && fallback.steps.length > 0) {
+          return fallback;
+        }
       }
+      const wrapped = new Error(mapped.message) as Error & { statusCode?: number };
+      wrapped.statusCode = mapped.status;
+      throw wrapped;
     }
-    const wrapped = new Error(mapped.message) as Error & { statusCode?: number };
-    wrapped.statusCode = mapped.status;
-    throw wrapped;
+  })();
+
+  inflightTranslations.set(cacheKey, runPromise);
+  try {
+    return await runPromise;
+  } finally {
+    inflightTranslations.delete(cacheKey);
   }
 }
 
@@ -508,7 +576,7 @@ export async function runAssistantChat(params: {
   suggestedPhrase?: string;
 }> {
   const ai = getGeminiClient();
-  const bot = BOT_CHARACTERS[params.activeBot] ?? BOT_CHARACTERS.kai;
+  const bot = BOT_CHARACTERS[params.activeBot] ?? BOT_CHARACTERS.maya;
   const module = getSignLanguageModule(params.signLanguage);
 
   const contextLines = [
