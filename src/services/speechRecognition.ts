@@ -47,7 +47,7 @@ export interface SpeechController {
 export function createSpeechRecognizer(params: {
   spokenLanguage: SpokenLanguageCode;
   continuous?: boolean;
-  onTranscript: (text: string, isFinal: boolean) => void;
+  onTranscript: (text: string, isFinal: boolean, newFinalText?: string) => void;
   onError: (message: string) => void;
   onEnd: () => void;
 }): SpeechController | null {
@@ -60,21 +60,33 @@ export function createSpeechRecognizer(params: {
   recognition.continuous = params.continuous ?? true;
   recognition.interimResults = true;
 
+  let finalizedCount = 0;
+
   recognition.onresult = (event) => {
     let finalStr = '';
     let interimStr = '';
+    let newFinalStr = '';
+
     for (let i = 0; i < event.results.length; i++) {
       const result = event.results[i];
       const text = result[0]?.transcript || '';
       if (result.isFinal) {
         finalStr += text + ' ';
+        if (i >= finalizedCount) {
+          newFinalStr += text + ' ';
+        }
       } else {
         interimStr += text + ' ';
       }
     }
+
+    if (newFinalStr.trim()) {
+      finalizedCount = event.results.length;
+    }
+
     const combined = `${finalStr}${interimStr}`.trim();
     const lastResult = event.results[event.results.length - 1];
-    params.onTranscript(combined, Boolean(lastResult?.isFinal));
+    params.onTranscript(combined, Boolean(lastResult?.isFinal), newFinalStr.trim());
   };
 
   recognition.onerror = (ev) => {

@@ -33,6 +33,158 @@
   "dailyStreak": 4,
   "recentTranslations": [
     {
+      "originalText": "Hello",
+      "detectedLanguageCode": "en",
+      "detectedLanguageName": "English",
+      "englishPivot": "Hello",
+      "signLanguage": "ASL",
+      "glossSequence": [
+        "HELLO"
+      ],
+      "nonManualMarkers": [
+        "Natural facial expression",
+        "Steady posture and clear hand transitions"
+      ],
+      "grammarExplanation": "American Sign Language grammar applied (Time – Topic – Comment (OSV / Topic-Comment); local linguistic fallback active while Gemini recovers from high demand).",
+      "steps": [
+        {
+          "token": "HELLO",
+          "type": "SIGN",
+          "signId": "hello",
+          "word": "Hello",
+          "meaning": "A friendly greeting when meeting someone.",
+          "pose": {
+            "left": {
+              "shoulder": [
+                -0.14,
+                0.04,
+                0.1
+              ],
+              "elbow": [
+                -1.18,
+                -0.08,
+                -0.16
+              ],
+              "wrist": [
+                -0.08,
+                -0.85,
+                0
+              ],
+              "handShape": "cup"
+            },
+            "right": {
+              "shoulder": [
+                -0.74,
+                -0.08,
+                -0.22
+              ],
+              "elbow": [
+                -2.06,
+                0.14,
+                0.18
+              ],
+              "wrist": [
+                -0.1,
+                2.72,
+                0
+              ],
+              "handShape": "open"
+            },
+            "headTilt": 0,
+            "headNod": 0,
+            "torsoLean": 0,
+            "motion": "wave",
+            "expression": "smile"
+          },
+          "durationMs": 1350,
+          "steps": [
+            "Raise your dominant hand near your forehead or temple with fingers open.",
+            "Wave outward gently in a smooth arc while smiling."
+          ],
+          "nonManualCue": "Warm smile and direct eye contact."
+        }
+      ],
+      "supportedCount": 1,
+      "fingerspelledCount": 0,
+      "timestamp": "2026-12-02T16:20:32.708Z"
+    },
+    {
+      "originalText": "Hello",
+      "detectedLanguageCode": "en",
+      "detectedLanguageName": "English",
+      "englishPivot": "Hello",
+      "signLanguage": "ASL",
+      "glossSequence": [
+        "HELLO"
+      ],
+      "nonManualMarkers": [
+        "Natural facial expression",
+        "Steady posture and clear hand transitions"
+      ],
+      "grammarExplanation": "American Sign Language grammar applied (Time – Topic – Comment (OSV / Topic-Comment); local linguistic fallback active while Gemini recovers from high demand).",
+      "steps": [
+        {
+          "token": "HELLO",
+          "type": "SIGN",
+          "signId": "hello",
+          "word": "Hello",
+          "meaning": "A friendly greeting when meeting someone.",
+          "pose": {
+            "left": {
+              "shoulder": [
+                -0.14,
+                0.04,
+                0.1
+              ],
+              "elbow": [
+                -1.18,
+                -0.08,
+                -0.16
+              ],
+              "wrist": [
+                -0.08,
+                -0.85,
+                0
+              ],
+              "handShape": "cup"
+            },
+            "right": {
+              "shoulder": [
+                -0.74,
+                -0.08,
+                -0.22
+              ],
+              "elbow": [
+                -2.06,
+                0.14,
+                0.18
+              ],
+              "wrist": [
+                -0.1,
+                2.72,
+                0
+              ],
+              "handShape": "open"
+            },
+            "headTilt": 0,
+            "headNod": 0,
+            "torsoLean": 0,
+            "motion": "wave",
+            "expression": "smile"
+          },
+          "durationMs": 1350,
+          "steps": [
+            "Raise your dominant hand near your forehead or temple with fingers open.",
+            "Wave outward gently in a smooth arc while smiling."
+          ],
+          "nonManualCue": "Warm smile and direct eye contact."
+        }
+      ],
+      "supportedCount": 1,
+      "fingerspelledCount": 0,
+      "timestamp": "2026-12-02T16:19:20.483Z"
+    },
+    {
       "originalText": "Hello, thank you!",
       "detectedLanguageCode": "en",
       "detectedLanguageName": "English",
@@ -3052,566 +3204,27 @@
       "supportedCount": 3,
       "fingerspelledCount": 0,
       "timestamp": "2026-12-02T15:02:27.920Z"
-    },
-    {
-      "originalText": "Hello, my name is Riya. How are you?",
-      "detectedLanguageCode": "en",
-      "detectedLanguageName": "English",
-      "englishPivot": "Hello, my name is Riya. How are you?",
-      "signLanguage": "ASL",
-      "glossSequence": [
-        "HELLO",
-        "MY",
-        "NAME",
-        "RIYA",
-        "YOU",
-        "HOW-ARE-YOU"
-      ],
-      "nonManualMarkers": [
-        "pleasant facial expression",
-        "slight head tilt for introduction",
-        "furrowed eyebrows for question"
-      ],
-      "grammarExplanation": "ASL uses a topic-comment structure where the personal introduction is established first, followed by the inquiry which utilizes a WH-question marker.",
-      "steps": [
-        {
-          "token": "HELLO",
-          "type": "SIGN",
-          "signId": "hello",
-          "word": "Hello",
-          "meaning": "A friendly greeting when meeting someone.",
-          "pose": {
-            "left": {
-              "shoulder": [
-                0.12,
-                0.05,
-                0.16
-              ],
-              "elbow": [
-                -0.35,
-                0,
-                -0.15
-              ],
-              "wrist": [
-                0,
-                0,
-                0
-              ],
-              "handShape": "flat"
-            },
-            "right": {
-              "shoulder": [
-                -0.95,
-                -0.15,
-                -0.32
-              ],
-              "elbow": [
-                -1.45,
-                0.2,
-                0.25
-              ],
-              "wrist": [
-                0.15,
-                0.2,
-                0
-              ],
-              "handShape": "open"
-            },
-            "headTilt": 0,
-            "headNod": 0,
-            "torsoLean": 0,
-            "motion": "wave",
-            "expression": "smile"
-          },
-          "durationMs": 1350,
-          "steps": [
-            "Raise your dominant hand near your forehead or temple with fingers open.",
-            "Wave outward gently in a smooth arc while smiling."
-          ],
-          "nonManualCue": "Warm smile and direct eye contact."
-        },
-        {
-          "token": "I",
-          "type": "SIGN",
-          "signId": "i-me",
-          "word": "I / Me",
-          "meaning": "First-person pronoun referring to self.",
-          "pose": {
-            "left": {
-              "shoulder": [
-                0.12,
-                0.05,
-                0.16
-              ],
-              "elbow": [
-                -0.35,
-                0,
-                -0.15
-              ],
-              "wrist": [
-                0,
-                0,
-                0
-              ],
-              "handShape": "flat"
-            },
-            "right": {
-              "shoulder": [
-                -0.42,
-                -0.28,
-                -0.15
-              ],
-              "elbow": [
-                -1.3,
-                0.38,
-                0.42
-              ],
-              "wrist": [
-                0,
-                0.5,
-                0
-              ],
-              "handShape": "point"
-            },
-            "headTilt": 0,
-            "headNod": 0,
-            "torsoLean": 0,
-            "motion": "tap",
-            "expression": "neutral"
-          },
-          "durationMs": 1350,
-          "steps": [
-            "Point index finger inward to the center of your chest."
-          ],
-          "nonManualCue": "Neutral attentive posture."
-        },
-        {
-          "token": "NAME",
-          "type": "SIGN",
-          "signId": "name",
-          "word": "Name",
-          "meaning": "Someone’s name or label.",
-          "pose": {
-            "left": {
-              "shoulder": [
-                -0.55,
-                0.1,
-                0.25
-              ],
-              "elbow": [
-                -1.15,
-                -0.12,
-                -0.2
-              ],
-              "wrist": [
-                0.1,
-                0,
-                0
-              ],
-              "handShape": "peace"
-            },
-            "right": {
-              "shoulder": [
-                -0.55,
-                -0.1,
-                -0.25
-              ],
-              "elbow": [
-                -1.15,
-                0.12,
-                0.2
-              ],
-              "wrist": [
-                0.1,
-                0,
-                0
-              ],
-              "handShape": "peace"
-            },
-            "headTilt": 0,
-            "headNod": 0,
-            "torsoLean": 0,
-            "motion": "tap",
-            "expression": "neutral"
-          },
-          "durationMs": 1350,
-          "steps": [
-            "Form two-finger H/U shapes on both hands.",
-            "Tap dominant fingers lightly across the non-dominant fingers twice."
-          ],
-          "nonManualCue": "Neutral or inquisitive expression when asking a name."
-        },
-        {
-          "token": "RIYA",
-          "type": "FINGERSPELL",
-          "word": "Riya",
-          "letters": [
-            "R",
-            "I",
-            "Y",
-            "A"
-          ],
-          "pose": {
-            "left": {
-              "shoulder": [
-                0.12,
-                0.05,
-                0.16
-              ],
-              "elbow": [
-                -0.35,
-                0,
-                -0.15
-              ],
-              "wrist": [
-                0,
-                0,
-                0
-              ],
-              "handShape": "flat"
-            },
-            "right": {
-              "shoulder": [
-                -0.55,
-                -0.1,
-                -0.25
-              ],
-              "elbow": [
-                -1.15,
-                0.12,
-                0.2
-              ],
-              "wrist": [
-                0.1,
-                0,
-                0
-              ],
-              "handShape": "peace"
-            },
-            "headTilt": 0,
-            "headNod": 0,
-            "torsoLean": 0,
-            "motion": "static",
-            "expression": "neutral"
-          },
-          "letterPoses": [
-            {
-              "letter": "R",
-              "pose": {
-                "left": {
-                  "shoulder": [
-                    0.12,
-                    0.05,
-                    0.16
-                  ],
-                  "elbow": [
-                    -0.35,
-                    0,
-                    -0.15
-                  ],
-                  "wrist": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "handShape": "flat"
-                },
-                "right": {
-                  "shoulder": [
-                    -0.55,
-                    -0.1,
-                    -0.25
-                  ],
-                  "elbow": [
-                    -1.15,
-                    0.12,
-                    0.2
-                  ],
-                  "wrist": [
-                    0.1,
-                    0,
-                    0
-                  ],
-                  "handShape": "peace"
-                },
-                "headTilt": 0,
-                "headNod": 0,
-                "torsoLean": 0,
-                "motion": "static",
-                "expression": "neutral"
-              },
-              "description": "ASL 1-handed \"R\": Index and middle fingers crossed upright."
-            },
-            {
-              "letter": "I",
-              "pose": {
-                "left": {
-                  "shoulder": [
-                    0.12,
-                    0.05,
-                    0.16
-                  ],
-                  "elbow": [
-                    -0.35,
-                    0,
-                    -0.15
-                  ],
-                  "wrist": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "handShape": "flat"
-                },
-                "right": {
-                  "shoulder": [
-                    -0.55,
-                    -0.1,
-                    -0.25
-                  ],
-                  "elbow": [
-                    -1.15,
-                    0.12,
-                    0.2
-                  ],
-                  "wrist": [
-                    0.1,
-                    0,
-                    0
-                  ],
-                  "handShape": "ily"
-                },
-                "headTilt": 0,
-                "headNod": 0,
-                "torsoLean": 0,
-                "motion": "static",
-                "expression": "neutral"
-              },
-              "description": "ASL 1-handed \"I\": Pinky finger raised straight up; other fingers closed."
-            },
-            {
-              "letter": "Y",
-              "pose": {
-                "left": {
-                  "shoulder": [
-                    0.12,
-                    0.05,
-                    0.16
-                  ],
-                  "elbow": [
-                    -0.35,
-                    0,
-                    -0.15
-                  ],
-                  "wrist": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "handShape": "flat"
-                },
-                "right": {
-                  "shoulder": [
-                    -0.55,
-                    -0.1,
-                    -0.25
-                  ],
-                  "elbow": [
-                    -1.15,
-                    0.12,
-                    0.2
-                  ],
-                  "wrist": [
-                    0.1,
-                    0,
-                    0
-                  ],
-                  "handShape": "ily"
-                },
-                "headTilt": 0,
-                "headNod": 0,
-                "torsoLean": 0,
-                "motion": "static",
-                "expression": "neutral"
-              },
-              "description": "ASL 1-handed \"Y\": Thumb and pinky extended wide; middle three fingers closed."
-            },
-            {
-              "letter": "A",
-              "pose": {
-                "left": {
-                  "shoulder": [
-                    0.12,
-                    0.05,
-                    0.16
-                  ],
-                  "elbow": [
-                    -0.35,
-                    0,
-                    -0.15
-                  ],
-                  "wrist": [
-                    0,
-                    0,
-                    0
-                  ],
-                  "handShape": "flat"
-                },
-                "right": {
-                  "shoulder": [
-                    -0.55,
-                    -0.1,
-                    -0.25
-                  ],
-                  "elbow": [
-                    -1.15,
-                    0.12,
-                    0.2
-                  ],
-                  "wrist": [
-                    0.1,
-                    0,
-                    0
-                  ],
-                  "handShape": "fist"
-                },
-                "headTilt": 0,
-                "headNod": 0,
-                "torsoLean": 0,
-                "motion": "static",
-                "expression": "neutral"
-              },
-              "description": "ASL 1-handed \"A\": Closed fist with thumb upright along index side."
-            }
-          ],
-          "durationMs": 2480,
-          "steps": [
-            "ASL 1-handed \"R\": Index and middle fingers crossed upright.",
-            "ASL 1-handed \"I\": Pinky finger raised straight up; other fingers closed.",
-            "ASL 1-handed \"Y\": Thumb and pinky extended wide; middle three fingers closed.",
-            "ASL 1-handed \"A\": Closed fist with thumb upright along index side."
-          ],
-          "nonManualCue": "Mouth \"riya\" clearly while fingerspelling in ASL.",
-          "fallbackReason": "\"RIYA\" is not in the 108-sign verified dataset; rendered via ASL one-handed fingerspelling."
-        },
-        {
-          "token": "YOU",
-          "type": "SIGN",
-          "signId": "you",
-          "word": "You",
-          "meaning": "Second-person pronoun referring to the listener.",
-          "pose": {
-            "left": {
-              "shoulder": [
-                0.12,
-                0.05,
-                0.16
-              ],
-              "elbow": [
-                -0.35,
-                0,
-                -0.15
-              ],
-              "wrist": [
-                0,
-                0,
-                0
-              ],
-              "handShape": "flat"
-            },
-            "right": {
-              "shoulder": [
-                -0.55,
-                -0.1,
-                -0.25
-              ],
-              "elbow": [
-                -1.15,
-                0.12,
-                0.2
-              ],
-              "wrist": [
-                -0.2,
-                0,
-                0
-              ],
-              "handShape": "point"
-            },
-            "headTilt": 0,
-            "headNod": 0,
-            "torsoLean": 0,
-            "motion": "push",
-            "expression": "neutral"
-          },
-          "durationMs": 1350,
-          "steps": [
-            "Point index finger clearly forward toward the person you are addressing."
-          ],
-          "nonManualCue": "Eye contact with addressee."
-        },
-        {
-          "token": "HOW-ARE-YOU",
-          "type": "SIGN",
-          "signId": "how-are-you",
-          "word": "How are you?",
-          "meaning": "Asking about someone’s well-being.",
-          "pose": {
-            "left": {
-              "shoulder": [
-                -0.42,
-                0.28,
-                0.15
-              ],
-              "elbow": [
-                -1.3,
-                -0.38,
-                -0.42
-              ],
-              "wrist": [
-                0,
-                -0.3,
-                -0.1
-              ],
-              "handShape": "cup"
-            },
-            "right": {
-              "shoulder": [
-                -0.42,
-                -0.28,
-                -0.15
-              ],
-              "elbow": [
-                -1.3,
-                0.38,
-                0.42
-              ],
-              "wrist": [
-                0,
-                0.3,
-                0.1
-              ],
-              "handShape": "cup"
-            },
-            "headTilt": 0.12,
-            "headNod": 0,
-            "torsoLean": 0,
-            "motion": "arc",
-            "expression": "question"
-          },
-          "durationMs": 1350,
-          "steps": [
-            "Bring curved knuckles together in front of chest.",
-            "Roll hands forward to open upward palms while pointing gently toward the listener."
-          ],
-          "nonManualCue": "Furrowed or raised eyebrows signaling a conversational question."
-        }
-      ],
-      "supportedCount": 5,
-      "fingerspelledCount": 1,
-      "timestamp": "2026-12-02T14:57:45.275Z"
     }
   ],
   "recentActivity": [
+    {
+      "id": "tr-1796228432709",
+      "type": "translate",
+      "title": "Translated: \"Hello\"",
+      "detail": "English → ASL Gloss: HELLO",
+      "signLanguage": "ASL",
+      "timestamp": "2026-12-02T16:20:32.708Z",
+      "isSample": false
+    },
+    {
+      "id": "tr-1796228360485",
+      "type": "translate",
+      "title": "Translated: \"Hello\"",
+      "detail": "English → ASL Gloss: HELLO",
+      "signLanguage": "ASL",
+      "timestamp": "2026-12-02T16:19:20.483Z",
+      "isSample": false
+    },
     {
       "id": "tr-1796227593380",
       "type": "translate",

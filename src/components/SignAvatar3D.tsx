@@ -126,7 +126,7 @@ export const SignAvatar3D: React.FC<SignAvatar3DProps> = ({
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.04;
+    renderer.toneMappingExposure = 0.94;
     renderer.setPixelRatio(isSoftwareGl ? 1.25 : Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -153,11 +153,11 @@ export const SignAvatar3D: React.FC<SignAvatar3DProps> = ({
     camera.position.set(0, 1.21, 2.32);
     camera.lookAt(0, 1.15, 0);
 
-    // Studio 3-Point + Soft Hemisphere Lighting tuned for crisp contrast on pure white
-    const hemi = new THREE.HemisphereLight('#ffffff', '#ded7d3', 0.92);
+    // Balanced Studio 3-Point Lighting (preserves warm finger & face shadows without overexposure)
+    const hemi = new THREE.HemisphereLight('#ffffff', '#d8cfca', 0.58);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight('#fff8f0', 1.48);
+    const keyLight = new THREE.DirectionalLight('#fff5eb', 1.12);
     keyLight.position.set(1.85, 2.8, 3.1);
     keyLight.castShadow = !isSoftwareGl;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -171,13 +171,11 @@ export const SignAvatar3D: React.FC<SignAvatar3DProps> = ({
     keyLight.shadow.normalBias = 0.02;
     scene.add(keyLight);
 
-    // Subtle cool-neutral fill from viewer-left to sculpt finger separation & facial cheeks
-    const fillLight = new THREE.DirectionalLight('#eef2f8', 0.62);
+    const fillLight = new THREE.DirectionalLight('#edf1f7', 0.36);
     fillLight.position.set(-2.1, 1.5, 2.1);
     scene.add(fillLight);
 
-    // Crisp rim light from behind to separate auburn hair & dark jacket cleanly from white background
-    const rimLight = new THREE.DirectionalLight('#fff2e8', 0.72);
+    const rimLight = new THREE.DirectionalLight('#fff2e8', 0.52);
     rimLight.position.set(-1.3, 2.2, -2.4);
     scene.add(rimLight);
 
@@ -201,14 +199,12 @@ export const SignAvatar3D: React.FC<SignAvatar3DProps> = ({
     // High-Contrast Sculpted Materials for Maya
     const mats = {
       skin: new THREE.MeshPhysicalMaterial({
-        color: '#eeb292',
-        roughness: 0.5,
-        clearcoat: 0.06,
-        clearcoatRoughness: 0.7,
+        color: '#e5a281',
+        roughness: 0.64,
       }),
       skinShadow: new THREE.MeshPhysicalMaterial({
-        color: '#da9877',
-        roughness: 0.58,
+        color: '#cd8766',
+        roughness: 0.68,
       }),
       nail: new THREE.MeshPhysicalMaterial({
         color: '#fae4dc',
@@ -277,8 +273,8 @@ export const SignAvatar3D: React.FC<SignAvatar3DProps> = ({
         roughness: 0.45,
       }),
       brow: new THREE.MeshStandardMaterial({
-        color: '#572210',
-        roughness: 0.5,
+        color: '#4a1b0d',
+        roughness: 0.52,
       }),
       lips: new THREE.MeshStandardMaterial({
         color: '#c46367',
@@ -311,84 +307,86 @@ export const SignAvatar3D: React.FC<SignAvatar3DProps> = ({
     // Sculpted Feminine Upper-Body Torso Lathe (natural waist taper, contoured ribcage, sloped shoulders)
     const torsoPoints = [
       new THREE.Vector2(0.0, -0.34),
-      new THREE.Vector2(0.158, -0.33),
-      new THREE.Vector2(0.148, -0.18), // Natural tailored waist
-      new THREE.Vector2(0.185, -0.02),
-      new THREE.Vector2(0.214, 0.11), // Natural chest/shoulder contour
-      new THREE.Vector2(0.195, 0.21), // Sloped shoulder transition
-      new THREE.Vector2(0.105, 0.275), // Trapezius slope into neck
+      new THREE.Vector2(0.154, -0.33),
+      new THREE.Vector2(0.144, -0.18), // Tailored waist
+      new THREE.Vector2(0.182, -0.02),
+      new THREE.Vector2(0.204, 0.11), // Contoured chest
+      new THREE.Vector2(0.186, 0.2), // Smooth sloped shoulder
+      new THREE.Vector2(0.098, 0.275), // Trapezius slope into collar
       new THREE.Vector2(0.0, 0.285),
     ];
     const torsoGeo = trackGeo(new THREE.LatheGeometry(torsoPoints, 48));
     const jacketMesh = new THREE.Mesh(torsoGeo, mats.jacket);
-    jacketMesh.scale.set(1.14, 1, 0.74);
+    jacketMesh.scale.set(1.1, 1, 0.74);
     jacketMesh.castShadow = true;
     jacketMesh.receiveShadow = true;
     torsoGroup.add(jacketMesh);
 
-    // Soft Ribbed Turtleneck Front Panel
-    const knitInsertGeo = trackGeo(new THREE.CapsuleGeometry(0.068, 0.28, 16, 28));
-    const knitInsert = new THREE.Mesh(knitInsertGeo, mats.turtleneck);
-    knitInsert.scale.set(1.06, 1, 0.62);
-    knitInsert.position.set(0, 0.04, 0.108);
+    // Clean Fitted Turtleneck V-Insert Flush on Front Torso (no poking capsule blobs)
+    const vInsertShape = new THREE.Shape();
+    vInsertShape.moveTo(-0.048, 0.235);
+    vInsertShape.lineTo(0.048, 0.235);
+    vInsertShape.quadraticCurveTo(0.046, 0.04, 0.042, -0.31);
+    vInsertShape.lineTo(-0.042, -0.31);
+    vInsertShape.quadraticCurveTo(-0.046, 0.04, -0.048, 0.235);
+    const vInsertGeo = trackGeo(
+      new THREE.ExtrudeGeometry(vInsertShape, {
+        depth: 0.055,
+        bevelEnabled: true,
+        bevelThickness: 0.012,
+        bevelSize: 0.008,
+        bevelSegments: 4,
+      })
+    );
+    vInsertGeo.translate(0, 0, 0.096);
+    const knitInsert = new THREE.Mesh(vInsertGeo, mats.turtleneck);
     knitInsert.receiveShadow = true;
     torsoGroup.add(knitInsert);
 
-    // Sculpted Folded Jacket Collar Wings & Front Zipper Opening (matching Maya's portrait)
-    const makeCollarAndLapel = (side: 1 | -1) => {
-      // Folded stand-up collar wing flanking turtleneck
-      const collarCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(side * 0.088, 0.292, -0.025),
-        new THREE.Vector3(side * 0.118, 0.285, 0.068),
-        new THREE.Vector3(side * 0.145, 0.228, 0.128),
-        new THREE.Vector3(side * 0.072, 0.125, 0.156),
+    // Subtle Tailored Jacket Front Seam & Warm Amber Zipper Line
+    const makeLapelSeam = (side: 1 | -1) => {
+      const seamCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(side * 0.068, 0.245, 0.118),
+        new THREE.Vector3(side * 0.056, 0.11, 0.152),
+        new THREE.Vector3(side * 0.05, -0.06, 0.156),
+        new THREE.Vector3(side * 0.048, -0.3, 0.136),
       ]);
-      const collarWing = new THREE.Mesh(
-        trackGeo(new THREE.TubeGeometry(collarCurve, 24, 0.024, 14, false)),
-        mats.jacket
-      );
-      collarWing.scale.set(1.0, 1.0, 0.75);
-      collarWing.castShadow = true;
-      torsoGroup.add(collarWing);
-
-      // Vertical tailored jacket edge + subtle warm gold zipper line
-      const frontEdgeCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(side * 0.072, 0.135, 0.15),
-        new THREE.Vector3(side * 0.058, 0.0, 0.16),
-        new THREE.Vector3(side * 0.056, -0.18, 0.145),
-        new THREE.Vector3(side * 0.062, -0.32, 0.128),
-      ]);
-      const frontEdge = new THREE.Mesh(
-        trackGeo(new THREE.TubeGeometry(frontEdgeCurve, 20, 0.019, 12, false)),
-        mats.jacket
-      );
-      frontEdge.castShadow = true;
-      torsoGroup.add(frontEdge);
-
-      const zipTrim = new THREE.Mesh(
-        trackGeo(new THREE.TubeGeometry(frontEdgeCurve, 20, 0.0042, 8, false)),
+      const seamTrim = new THREE.Mesh(
+        trackGeo(new THREE.TubeGeometry(seamCurve, 22, 0.0036, 8, false)),
         mats.jacketTrim
       );
-      zipTrim.position.set(-side * 0.015, 0, 0.011);
-      torsoGroup.add(zipTrim);
-    };
-    makeCollarAndLapel(1);
-    makeCollarAndLapel(-1);
+      torsoGroup.add(seamTrim);
 
-    // Turtleneck Neck Tube + Ribbed Folded Rim
-    const collarGeo = trackGeo(new THREE.CylinderGeometry(0.076, 0.094, 0.135, 36));
+      // Soft tailored collar edge hugging the turtleneck base
+      const collarEdge = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(side * 0.088, 0.278, -0.01),
+        new THREE.Vector3(side * 0.098, 0.258, 0.072),
+        new THREE.Vector3(side * 0.07, 0.228, 0.128),
+      ]);
+      const collarFold = new THREE.Mesh(
+        trackGeo(new THREE.TubeGeometry(collarEdge, 18, 0.015, 12, false)),
+        mats.jacket
+      );
+      collarFold.castShadow = true;
+      torsoGroup.add(collarFold);
+    };
+    makeLapelSeam(1);
+    makeLapelSeam(-1);
+
+    // Seamless Turtleneck Neck Tube + Ribbed Folded Rim
+    const collarGeo = trackGeo(new THREE.CylinderGeometry(0.072, 0.088, 0.145, 36));
     const collar = new THREE.Mesh(collarGeo, mats.turtleneck);
-    collar.position.set(0, 0.305, 0.008);
+    collar.position.set(0, 0.295, 0.008);
     torsoGroup.add(collar);
 
-    const collarRimGeo = trackGeo(new THREE.TorusGeometry(0.076, 0.021, 18, 40));
+    const collarRimGeo = trackGeo(new THREE.TorusGeometry(0.072, 0.02, 18, 40));
     const collarRim = new THREE.Mesh(collarRimGeo, mats.turtleneck);
     collarRim.rotation.x = Math.PI / 2;
-    collarRim.position.set(0, 0.362, 0.008);
+    collarRim.position.set(0, 0.358, 0.008);
     torsoGroup.add(collarRim);
 
     // Graceful Slender Neck
-    const neckGeo = trackGeo(new THREE.CylinderGeometry(0.054, 0.066, 0.125, 28));
+    const neckGeo = trackGeo(new THREE.CylinderGeometry(0.052, 0.064, 0.125, 28));
     const neck = new THREE.Mesh(neckGeo, mats.skin);
     neck.position.set(0, 0.388, 0.01);
     torsoGroup.add(neck);
@@ -458,13 +456,13 @@ export const SignAvatar3D: React.FC<SignAvatar3DProps> = ({
     backHair.position.set(0, 0.005, -0.036);
     headGroup.add(backHair);
 
-    // Swept Curved Bangs (matching Maya's side-part sweep & flared tip on viewer-left)
+    // Swept Curved Bangs (matching Maya's side-part sweep gracefully framing the temple)
     const rightSweepCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.052, 0.16, 0.095),
-      new THREE.Vector3(-0.045, 0.14, 0.145),
-      new THREE.Vector3(-0.14, 0.092, 0.132),
-      new THREE.Vector3(-0.19, 0.034, 0.068),
-      new THREE.Vector3(-0.214, 0.028, 0.048), // Subtle outward flick like Maya's portrait!
+      new THREE.Vector3(0.052, 0.16, 0.092),
+      new THREE.Vector3(-0.045, 0.142, 0.142),
+      new THREE.Vector3(-0.135, 0.094, 0.13),
+      new THREE.Vector3(-0.174, 0.036, 0.068),
+      new THREE.Vector3(-0.188, 0.03, 0.052),
     ]);
     const rightSweep = new THREE.Mesh(
       trackGeo(new THREE.TubeGeometry(rightSweepCurve, 32, 0.031, 16, false)),
@@ -612,11 +610,11 @@ export const SignAvatar3D: React.FC<SignAvatar3DProps> = ({
     // Prominent Arched Eyebrows positioned cleanly ABOVE the round glasses rims
     const makeBrow = (side: 1 | -1) => {
       const browPivot = new THREE.Group();
-      browPivot.position.set(side * 0.058, 0.074, 0.148);
+      browPivot.position.set(side * 0.058, 0.069, 0.154);
       const curve = new THREE.QuadraticBezierCurve3(
-        new THREE.Vector3(-side * 0.032, -0.006, -0.004),
-        new THREE.Vector3(0, 0.01, 0.01),
-        new THREE.Vector3(side * 0.033, -0.007, -0.008)
+        new THREE.Vector3(-side * 0.03, -0.005, -0.004),
+        new THREE.Vector3(0, 0.009, 0.01),
+        new THREE.Vector3(side * 0.031, -0.006, -0.008)
       );
       const mesh = new THREE.Mesh(
         trackGeo(new THREE.TubeGeometry(curve, 20, 0.0082, 12, false)),
@@ -704,24 +702,24 @@ export const SignAvatar3D: React.FC<SignAvatar3DProps> = ({
     function createArm(side: 'left' | 'right'): ArmRig {
       const sign = side === 'left' ? 1 : -1;
       const shoulder = new THREE.Group();
-      shoulder.position.set(sign * 0.228, 0.195, 0.0);
+      shoulder.position.set(sign * 0.194, 0.175, 0.0);
       torsoGroup.add(shoulder);
 
-      // Smoothly tucked shoulder cap matching sloped torso silhouette
+      // Flush anatomical shoulder blend (tucked smoothly into torso curve with zero protruding domes)
       const shoulderCap = new THREE.Mesh(
-        trackGeo(new THREE.SphereGeometry(0.056, 24, 24)),
+        trackGeo(new THREE.SphereGeometry(0.044, 24, 24)),
         mats.jacket
       );
-      shoulderCap.scale.set(0.94, 1.0, 0.86);
+      shoulderCap.scale.set(0.92, 0.96, 0.85);
       shoulderCap.castShadow = true;
       shoulder.add(shoulderCap);
 
       // Tailored Dark Sleeve Upper Arm (gently tapered toward elbow)
       const upperArm = new THREE.Mesh(
-        trackGeo(new THREE.CylinderGeometry(0.044, 0.037, 0.25, 24)),
+        trackGeo(new THREE.CylinderGeometry(0.041, 0.035, 0.245, 24)),
         mats.jacket
       );
-      upperArm.position.set(0, -0.132, 0);
+      upperArm.position.set(0, -0.128, 0);
       upperArm.castShadow = true;
       upperArm.receiveShadow = true;
       shoulder.add(upperArm);

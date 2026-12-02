@@ -8,16 +8,16 @@ import {
 } from './types';
 
 export const REST_LEFT_ARM: ArmPose = {
-  shoulder: [-0.22, 0.06, 0.14],
-  elbow: [-1.55, -0.14, -0.34],
-  wrist: [-0.22, -1.35, -0.05],
+  shoulder: [-0.14, 0.04, 0.1],
+  elbow: [-1.18, -0.08, -0.16],
+  wrist: [-0.08, -0.85, 0.0],
   handShape: 'cup',
 };
 
 export const REST_RIGHT_ARM: ArmPose = {
-  shoulder: [-0.22, -0.06, -0.14],
-  elbow: [-1.55, 0.14, 0.34],
-  wrist: [-0.22, 1.35, 0.05],
+  shoulder: [-0.14, -0.04, -0.1],
+  elbow: [-1.18, 0.08, 0.16],
+  wrist: [-0.08, 0.85, 0.0],
   handShape: 'cup',
 };
 

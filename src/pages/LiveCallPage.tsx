@@ -98,6 +98,10 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
   const speechCtrlRef = useRef<SpeechController | null>(null);
   const signLangRef = useRef<SignLanguageCode>(signLanguage);
   signLangRef.current = signLanguage;
+  const peersCountRef = useRef<number>(peers.length);
+  peersCountRef.current = peers.length;
+  const activeRoomIdRef = useRef<string | null>(activeRoomId);
+  activeRoomIdRef.current = activeRoomId;
 
   const player = useSignPlayer(incomingTranslation?.steps ?? [], 1);
 
@@ -364,11 +368,11 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
 
     if (dcRef.current && dcRef.current.readyState === 'open') {
       dcRef.current.send(JSON.stringify(payload));
-    } else if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN && activeRoomId) {
+    } else if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN && activeRoomIdRef.current) {
       wsRef.current.send(
         JSON.stringify({
           type: 'caption-relay',
-          roomId: activeRoomId,
+          roomId: activeRoomIdRef.current,
           peerId: peerIdRef.current,
           payload,
         })
@@ -378,7 +382,7 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
     setCaptionFeed((prev) => [
       ...prev.slice(-14),
       {
-        id: `out-${Date.now()}`,
+        id: `out-${Date.now()}-${Math.random()}`,
         sender: `${displayName} (You)`,
         direction: 'outgoing',
         text: clean,
@@ -386,6 +390,23 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
       },
     ]);
     setOutgoingDraft('');
+
+    // When testing solo (no remote peer yet), also render Maya's local sign output immediately
+    if (peersCountRef.current < 2) {
+      translateSpeechOrText({
+        text: clean,
+        spokenLanguage,
+        signLanguage: signLangRef.current,
+        recordHistory: false,
+      })
+        .then((res) => {
+          setIncomingTranslation(res);
+          setTranslationStatus(
+            `Signing ${(res.glossSequence ?? []).join(' ')} (${res.signLanguage})`
+          );
+        })
+        .catch(() => {});
+    }
   };
 
   const toggleMediaTrack = (kind: 'video' | 'audio') => {
@@ -412,10 +433,11 @@ export const LiveCallPage: React.FC<LiveCallPageProps> = ({
     const ctrl = createSpeechRecognizer({
       spokenLanguage,
       continuous: true,
-      onTranscript: (text, isFinal) => {
-        setOutgoingDraft(text);
-        if (isFinal && text.trim()) {
-          sendOutgoingSpeechOrText(text);
+      onTranscript: (text, isFinal, newFinalText) => {
+        if (isFinal && newFinalText?.trim()) {
+          sendOutgoingSpeechOrText(newFinalText);
+        } else if (!isFinal) {
+          setOutgoingDraft(text);
         }
       },
       onError: (msg) => {
